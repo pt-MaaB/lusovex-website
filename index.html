@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lusovex Suite — B2B Prospecting Engine</title>
+  <meta name="description" content="Find any business in any city, get their verified email, export to Excel — in under 2 minutes. No per-credit limits. No monthly subscriptions to Apollo or Hunter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #1a1a2e;
+      --navy-2: #16213e;
+      --navy-3: #0f3460;
+      --crimson: #e94560;
+      --crimson-dark: #c73652;
+      --white: #f8f9fa;
+      --white-dim: #e2e8f0;
+      --green: #2d6a4f;
+      --green-light: #40916c;
+      --text-muted: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.04);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #f8f9fa;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4,h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── Utilities ───────────────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(233,69,96,0.15);
+      color: var(--crimson);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 20px;
+      border: 1px solid rgba(233,69,96,0.3);
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer; border: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(233,69,96,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(233,69,96,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid rgba(26,26,46,0.25);
+    }
+    .btn-outline-dark:hover {
+      border-color: var(--navy);
+      background: rgba(26,26,46,0.06);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Scroll Animations ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── Nav ─────────────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0;
+      transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+    }
+    #nav.scrolled {
+      background: rgba(26,26,46,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--white);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--crimson); }
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: var(--crimson);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-cta .btn { padding: 10px 22px; font-size: 14px; }
+    .nav-toggle {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── Hero ────────────────────────────────────────────── */
+    #hero {
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-bg-glow-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(15,52,96,0.6) 0%, transparent 70%);
+      bottom: 0; left: -50px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-badge { margin-bottom: 20px; }
+    .hero-h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--crimson);
+      position: relative;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .hero-stats {
+      display: flex; gap: 32px; flex-wrap: wrap;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px; font-weight: 700;
+      color: var(--white);
+      display: flex; align-items: baseline; gap: 3px;
+    }
+    .stat-num span.unit {
+      font-size: 18px; color: var(--crimson);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+    /* Hero dashboard mockup */
+    .hero-visual {
+      position: relative;
+    }
+    .dashboard-mockup {
+      background: #0f1b35;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .mockup-bar {
+      background: #0a1628;
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mockup-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .mockup-dot:nth-child(1) { background: #ff5f57; }
+    .mockup-dot:nth-child(2) { background: #febc2e; }
+    .mockup-dot:nth-child(3) { background: #28c840; }
+    .mockup-title-bar {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border-radius: 4px;
+      height: 22px;
+      margin: 0 12px;
+      display: flex; align-items: center;
+      padding: 0 10px;
+    }
+    .mockup-title-bar span {
+      font-size: 11px; color: rgba(255,255,255,0.3);
+      font-family: 'Inter', monospace;
+    }
+    .mockup-body { padding: 20px; }
+    .mockup-search {
+      display: flex; gap: 8px; margin-bottom: 18px;
+    }
+    .mockup-input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      height: 36px;
+      display: flex; align-items: center;
+      padding: 0 12px;
+    }
+    .mockup-input span {
+      font-size: 12px; color: rgba(255,255,255,0.3);
+      font-family: 'Inter', sans-serif;
+    }
+    .mockup-btn {
+      background: var(--crimson);
+      border-radius: 6px;
+      height: 36px;
+      width: 80px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mockup-btn span {
+      font-size: 12px; color: #fff; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .mockup-table-head {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 80px;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .mockup-table-head span {
+      font-size: 10px; font-weight: 600;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .mockup-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 80px;
+      gap: 8px;
+      padding: 10px 10px;
+      border-radius: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      align-items: center;
+    }
+    .mockup-row:last-child { border-bottom: none; }
+    .mockup-row:nth-child(odd) { background: rgba(255,255,255,0.02); }
+    .mockup-row span {
+      font-size: 11px; color: rgba(255,255,255,0.7);
+      font-family: 'Inter', sans-serif;
+    }
+    .mockup-row span.email { color: #60d4a0; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px; border-radius: 20px;
+      font-size: 10px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .pill-green { background: rgba(45,106,79,0.3); color: #60d4a0; }
+    .pill-blue { background: rgba(96,165,250,0.15); color: #60a5fa; }
+    .pill-yellow { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .mockup-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .mockup-footer span {
+      font-size: 11px; color: rgba(255,255,255,0.4);
+      font-family: 'Inter', sans-serif;
+    }
+    .mockup-export {
+      background: rgba(45,106,79,0.25);
+      border: 1px solid rgba(45,106,79,0.4);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px; font-weight: 600;
+      color: #60d4a0;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* floating badge on mockup */
+    .hero-float-badge {
+      position: absolute;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero-float-badge-1 { bottom: -20px; left: -30px; }
+    .hero-float-badge-2 { top: -20px; right: -20px; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ─── Logos / Trust bar ───────────────────────────────── */
+    #trust {
+      background: var(--navy-2);
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-label {
+      font-size: 13px; color: rgba(255,255,255,0.3);
+      font-weight: 500; white-space: nowrap;
+    }
+    .trust-logos {
+      display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+    }
+    .trust-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 600;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Problem ─────────────────────────────────────────── */
+    #problem {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .problem-header {
+      text-align: center; max-width: 680px; margin: 0 auto 60px;
+    }
+    .problem-header h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .problem-header p {
+      font-size: 18px; color: #64748b; line-height: 1.7;
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .problem-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      transition: box-shadow 0.3s;
+    }
+    .problem-card:hover {
+      box-shadow: 0 8px 40px rgba(26,26,46,0.1);
+    }
+    .problem-icon {
+      width: 48px; height: 48px;
+      background: rgba(233,69,96,0.08);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+    .problem-card h3 {
+      font-size: 20px; color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .problem-card p {
+      font-size: 15px; color: #64748b; line-height: 1.6;
+    }
+    .problem-cost {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 700;
+      color: var(--crimson);
+      background: rgba(233,69,96,0.08);
+      padding: 4px 10px; border-radius: 6px;
+    }
+
+    /* ─── How It Works / Product Demo ────────────────────── */
+    #demo {
+      background: var(--navy);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(15,52,96,0.6) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .demo-header { margin-bottom: 40px; }
+    .demo-header h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .demo-header p {
+      font-size: 17px; color: rgba(255,255,255,0.55); line-height: 1.7;
+    }
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: flex; gap: 20px;
+      padding: 24px 0;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px; top: 62px;
+      width: 2px; height: calc(100% - 38px);
+      background: linear-gradient(to bottom, rgba(233,69,96,0.4), rgba(233,69,96,0.1));
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: var(--crimson);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 700; color: #fff;
+      position: relative; z-index: 1;
+    }
+    .step-content h3 {
+      font-size: 20px; color: var(--white); margin-bottom: 6px;
+    }
+    .step-content p {
+      font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.6;
+    }
+    /* Large demo panel */
+    .demo-panel {
+      background: #0a1628;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+    .demo-panel-header {
+      padding: 14px 20px;
+      background: rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .demo-panel-header span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-left: 8px;
+    }
+    .demo-panel-body { padding: 24px; }
+    /* Tabs */
+    .demo-tabs {
+      display: flex; gap: 4px; margin-bottom: 20px;
+    }
+    .demo-tab {
+      padding: 7px 14px; border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; font-weight: 600;
+      color: rgba(255,255,255,0.35);
+      cursor: pointer;
+    }
+    .demo-tab.active {
+      background: var(--crimson);
+      color: #fff;
+    }
+    /* Search section */
+    .demo-section-title {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .demo-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .demo-field {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 7px;
+      height: 38px;
+      display: flex; align-items: center; padding: 0 12px; gap: 8px;
+    }
+    .demo-field-icon { font-size: 14px; opacity: 0.5; }
+    .demo-field span {
+      font-size: 12px; color: rgba(255,255,255,0.4);
+      font-family: 'Inter', sans-serif;
+    }
+    .demo-run-btn {
+      background: var(--crimson);
+      border-radius: 7px;
+      height: 38px; padding: 0 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      gap: 6px;
+    }
+    /* Progress bar */
+    .demo-progress {
+      background: rgba(255,255,255,0.05);
+      border-radius: 4px; height: 4px; margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .demo-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), #ff8c69);
+      border-radius: 4px;
+      width: 75%;
+      animation: shimmer 2s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    .demo-progress-label {
+      font-size: 11px; color: rgba(255,255,255,0.3);
+      margin-bottom: 12px;
+      font-family: 'Inter', sans-serif;
+    }
+    /* mini table */
+    .demo-mini-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.7fr 60px;
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: 5px;
+      align-items: center;
+    }
+    .demo-mini-row.head {
+      background: rgba(255,255,255,0.03);
+      margin-bottom: 4px;
+    }
+    .demo-mini-row.head span {
+      font-size: 9px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: rgba(255,255,255,0.25);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .demo-mini-row span {
+      font-size: 11px; color: rgba(255,255,255,0.65);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .demo-mini-row span.found { color: #60d4a0; }
+    .demo-mini-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+    /* ─── Features ────────────────────────────────────────── */
+    #features {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .features-header {
+      text-align: center; max-width: 600px; margin: 0 auto 60px;
+    }
+    .features-header h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--navy); margin-bottom: 14px;
+    }
+    .features-header p {
+      font-size: 17px; color: #64748b;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 30px 26px;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(233,69,96,0.3);
+      box-shadow: 0 8px 40px rgba(233,69,96,0.08);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 19px; color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px; color: #64748b; line-height: 1.6;
+    }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px; font-weight: 600;
+      color: var(--green-light);
+      background: rgba(45,106,79,0.08);
+      padding: 3px 9px; border-radius: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ─── Pricing ─────────────────────────────────────────── */
+    #pricing {
+      background: #f1f5f9;
+      padding: 100px 0;
+    }
+    .pricing-header {
+      text-align: center; max-width: 580px; margin: 0 auto 16px;
+    }
+    .pricing-header h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--navy); margin-bottom: 14px;
+    }
+    .pricing-header p {
+      font-size: 17px; color: #64748b;
+    }
+    /* Toggle */
+    .billing-toggle {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin-bottom: 50px;
+    }
+    .toggle-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: #64748b;
+    }
+    .toggle-label.active { color: var(--navy); }
+    .toggle-switch {
+      width: 44px; height: 24px;
+      background: var(--crimson);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .toggle-knob {
+      width: 18px; height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px; left: 3px;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .toggle-switch.annual .toggle-knob { transform: translateX(20px); }
+    .save-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Plans */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; align-items: start;
+    }
+    .plan-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 36px 30px;
+      position: relative;
+      transition: box-shadow 0.3s;
+    }
+    .plan-card:hover {
+      box-shadow: 0 12px 50px rgba(26,26,46,0.1);
+    }
+    .plan-card.highlighted {
+      background: var(--navy);
+      border-color: var(--crimson);
+      box-shadow: 0 20px 60px rgba(26,26,46,0.25);
+    }
+    .plan-popular {
+      position: absolute;
+      top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--crimson);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 16px; border-radius: 20px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 600;
+      color: #64748b; margin-bottom: 8px;
+    }
+    .plan-card.highlighted .plan-name { color: rgba(255,255,255,0.55); }
+    .plan-price {
+      display: flex; align-items: baseline; gap: 4px;
+      margin-bottom: 6px;
+    }
+    .plan-currency {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--navy);
+    }
+    .plan-card.highlighted .plan-currency { color: var(--white); }
+    .plan-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 52px; font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .plan-card.highlighted .plan-amount { color: var(--white); }
+    .plan-period {
+      font-size: 14px; color: #94a3b8; font-weight: 500;
+    }
+    .plan-card.highlighted .plan-period { color: rgba(255,255,255,0.4); }
+    .plan-desc {
+      font-size: 14px; color: #64748b; margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .plan-card.highlighted .plan-desc { color: rgba(255,255,255,0.45); }
+    .plan-divider {
+      border: none; border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+    .plan-card.highlighted .plan-divider { border-color: rgba(255,255,255,0.1); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .plan-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: #374151; line-height: 1.5;
+    }
+    .plan-card.highlighted .plan-features li { color: rgba(255,255,255,0.75); }
+    .check-icon { color: var(--green-light); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .plan-card.highlighted .check-icon { color: #60d4a0; }
+    .plan-cta {
+      display: block; width: 100%;
+      margin-top: 28px;
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .plan-cta-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+    }
+    .plan-cta-outline:hover {
+      border-color: var(--navy);
+      background: rgba(26,26,46,0.04);
+    }
+    .plan-cta-solid {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 20px rgba(233,69,96,0.35);
+    }
+    .plan-cta-solid:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(233,69,96,0.45);
+    }
+    .pricing-note {
+      text-align: center; margin-top: 32px;
+      font-size: 14px; color: #94a3b8;
+    }
+    .pricing-note strong { color: #64748b; }
+
+    /* ─── Social Proof ────────────────────────────────────── */
+    #proof {
+      background: var(--navy);
+      padding: 100px 0;
+    }
+    .proof-header {
+      text-align: center; max-width: 580px; margin: 0 auto 60px;
+    }
+    .proof-header h2 {
+      font-size: clamp(26px, 4vw, 42px);
+      color: var(--white); margin-bottom: 14px;
+    }
+    .proof-header p {
+      font-size: 17px; color: rgba(255,255,255,0.5);
+    }
+    .proof-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-bottom: 60px;
+    }
+    .proof-stat {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .proof-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px; font-weight: 700;
+      color: var(--white); margin-bottom: 6px;
+      display: block;
+    }
+    .proof-stat-num em { font-style: normal; color: var(--crimson); }
+    .proof-stat-label {
+      font-size: 15px; color: rgba(255,255,255,0.45);
+    }
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .testimonial-stars {
+      color: #fbbf24; font-size: 14px;
+      margin-bottom: 16px; letter-spacing: 2px;
+    }
+    .testimonial-text {
+      font-size: 15px; color: rgba(255,255,255,0.7);
+      line-height: 1.7; margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-info strong {
+      display: block;
+      font-size: 14px; color: var(--white);
+      font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    }
+    .author-info span {
+      font-size: 13px; color: rgba(255,255,255,0.35);
+    }
+
+    /* ─── FAQ ─────────────────────────────────────────────── */
+    #faq {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .faq-header {
+      text-align: center; max-width: 560px; margin: 0 auto 56px;
+    }
+    .faq-header h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--navy); margin-bottom: 14px;
+    }
+    .faq-header p { font-size: 17px; color: #64748b; }
+    .faq-list {
+      max-width: 760px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%; padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+      background: none; border: none;
+      text-align: left;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--navy);
+      gap: 16px;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--crimson); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px; font-weight: 700;
+      color: #64748b;
+      transition: all 0.3s;
+    }
+    .faq-item.open .faq-icon {
+      background: var(--crimson);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 24px 20px;
+    }
+    .faq-answer p {
+      font-size: 15px; color: #64748b; line-height: 1.7;
+    }
+
+    /* ─── CTA Footer ──────────────────────────────────────── */
+    #cta {
+      background: var(--navy);
+      padding: 100px 0;
+      position: relative; overflow: hidden;
+    }
+    .cta-glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(233,69,96,0.2) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      text-align: center;
+      position: relative; z-index: 2;
+    }
+    .cta-inner h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .cta-inner p {
+      font-size: 18px; color: rgba(255,255,255,0.55);
+      max-width: 520px; margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .cta-actions {
+      display: flex; gap: 14px;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .cta-guarantee {
+      margin-top: 24px;
+      font-size: 14px; color: rgba(255,255,255,0.35);
+    }
+    .cta-guarantee strong { color: rgba(255,255,255,0.6); }
+
+    /* ─── Site Footer ─────────────────────────────────────── */
+    #footer {
+      background: #0a1628;
+      padding: 48px 0 32px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand p {
+      font-size: 14px; color: rgba(255,255,255,0.35);
+      margin-top: 12px; line-height: 1.6; max-width: 260px;
+    }
+    .footer-col h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.07em;
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a {
+      font-size: 14px; color: rgba(255,255,255,0.4);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: rgba(255,255,255,0.8); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom span {
+      font-size: 13px; color: rgba(255,255,255,0.25);
+    }
+    .footer-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── Responsive ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+      .hero-visual { display: none; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .proof-stats { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+      .hero-stats { gap: 24px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-h1 { font-size: 36px; }
+      .billing-toggle { flex-wrap: wrap; }
+    }
+
+    /* ─── Mobile Menu ─────────────────────────────────────── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 28px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a, #mobile-menu button {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--white);
+      background: none; border: none; cursor: pointer;
+    }
+    #mobile-close {
+      position: absolute; top: 24px; right: 24px;
+      font-size: 28px; opacity: 0.5; cursor: pointer;
+      color: var(--white); background: none; border: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Mobile Menu ───────────────────────────────────── -->
+<div id="mobile-menu">
+  <button id="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="#problem" onclick="closeMobile()">Why Lusovex</a>
+  <a href="#demo" onclick="closeMobile()">How It Works</a>
+  <a href="#features" onclick="closeMobile()">Features</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+</div>
+
+<!-- ─── Nav ──────────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="9" cy="9" r="2" fill="white"/>
+          </svg>
+        </div>
+        Lusovex<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#problem">Why Lusovex</a></li>
+        <li><a href="#demo">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#pricing" class="btn btn-outline" style="font-size:14px; padding:10px 20px;">View Pricing</a>
+        <a href="#pricing" class="btn btn-primary" style="font-size:14px; padding:10px 22px;">Get Started →</a>
+      </div>
+      <div class="nav-toggle" onclick="openMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Hero ──────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow-2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="badge">
+            <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#e94560"/></svg>
+            B2B Prospecting Engine
+          </span>
+        </div>
+        <h1 class="hero-h1">
+          Find leads.<br>
+          Get emails.<br>
+          <em>Close deals faster.</em>
+        </h1>
+        <p class="hero-sub">
+          Lusovex Suite scrapes any city on Google Maps, verifies emails automatically, and exports a clean Excel sheet — in under 2 minutes. No per-credit limits. No Apollo subscription.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">
+            Start for free →
+          </a>
+          <a href="#demo" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" stroke="white" stroke-width="1.5"/>
+              <path d="M6.5 5.5L10.5 8L6.5 10.5V5.5Z" fill="white"/>
+            </svg>
+            Watch demo
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">
+              <span id="counter-leads">0</span>
+              <span class="unit"> leads</span>
+            </div>
+            <div class="stat-label">in 2 minutes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">
+              <span id="counter-emails">0</span>
+              <span class="unit">%</span>
+            </div>
+            <div class="stat-label">email hit rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">
+              €<span id="counter-cost">0</span>
+            </div>
+            <div class="stat-label">per-credit cost</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-float-badge hero-float-badge-2" style="animation-delay:0.5s">
+          ✓ 20 leads found in 1m 47s
+        </div>
+        <div class="dashboard-mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-title-bar">
+              <span>lusovex://suite/leads</span>
+            </div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-search">
+              <div class="mockup-input"><span>Dentistas · Lisboa, Portugal</span></div>
+              <div class="mockup-btn"><span>Search</span></div>
+            </div>
+            <div class="mockup-table-head">
+              <span>Business</span>
+              <span>Email</span>
+              <span>City</span>
+              <span>Score</span>
+            </div>
+            <div class="mockup-row">
+              <span>Clínica Dental Norte</span>
+              <span class="email">✓ found</span>
+              <span>Lisboa</span>
+              <span><div class="pill pill-green">92</div></span>
+            </div>
+            <div class="mockup-row">
+              <span>DentalPro Cascais</span>
+              <span class="email">✓ found</span>
+              <span>Cascais</span>
+              <span><div class="pill pill-green">87</div></span>
+            </div>
+            <div class="mockup-row">
+              <span>Sorriso Azul</span>
+              <span class="email">✓ found</span>
+              <span>Sintra</span>
+              <span><div class="pill pill-blue">74</div></span>
+            </div>
+            <div class="mockup-row">
+              <span>Ortho Lisboa Centre</span>
+              <span style="color:#fbbf24">~ checking</span>
+              <span>Lisboa</span>
+              <span><div class="pill pill-yellow">61</div></span>
+            </div>
+            <div class="mockup-footer">
+              <span>20 leads · 15 emails found (75%)</span>
+              <div class="mockup-export">↓ Export Excel</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-float-badge hero-float-badge-1" style="animation-delay:1.2s">
+          🇵🇹 Saved €147/mo vs Apollo+Hunter
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Trust Bar ──────────────────────────────────────────── -->
+<div id="trust">
+  <div class="container">
+    <div class="trust-inner">
+      <span class="trust-label">Replaces tools like</span>
+      <div class="trust-logos">
+        <span class="trust-logo">Apollo.io</span>
+        <span class="trust-logo">Hunter.io</span>
+        <span class="trust-logo">Google Maps</span>
+        <span class="trust-logo">ZoomInfo</span>
+        <span class="trust-logo">Clearbit</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Problem ───────────────────────────────────────────── -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-header reveal">
+      <div class="section-label">The Problem</div>
+      <h2>You're wasting hours on manual prospecting</h2>
+      <p>Every hour spent copying from Google Maps is an hour not spent closing. The tools that fix this cost a fortune — and charge you for every single contact.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">⏱️</div>
+        <h3>Hours lost to manual research</h3>
+        <p>Searching Google Maps, copying business names, hunting for emails one by one. A junior SDR spends 4+ hours to build a 50-lead list that should take 5 minutes.</p>
+        <span class="problem-cost">4h+ per 50 leads</span>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">💸</div>
+        <h3>Per-credit tools bleed your budget</h3>
+        <p>Apollo charges €99/mo and limits your credits. Hunter.io costs €49/mo for basic email lookup. You're paying monthly subscription fees before you've booked a single call.</p>
+        <span class="problem-cost">€148+/mo in subscriptions</span>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">🗂️</div>
+        <h3>Data scattered across 5 tools</h3>
+        <p>Maps for discovery. Hunter for emails. Sheets for tracking. A CRM for outreach. No single place to go from "find business" to "send email" without context switching.</p>
+        <span class="problem-cost">5 tools, no workflow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Product Demo ───────────────────────────────────────── -->
+<section id="demo">
+  <div class="demo-bg"></div>
+  <div class="container">
+    <div class="demo-grid">
+      <div>
+        <div class="demo-header reveal">
+          <div class="section-label" style="color: var(--crimson)">How It Works</div>
+          <h2 style="color: var(--white)">From zero to 20 verified leads<br>in under 2 minutes</h2>
+          <p>Three steps. No setup. No API limits. Just leads.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal reveal-delay-1">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h3>Search</h3>
+              <p>Enter a business type and any city. Lusovex queries Google Maps using your own API key — no per-search charges, no rate limits beyond your own quota.</p>
+            </div>
+          </div>
+          <div class="step reveal reveal-delay-2">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>Enrich</h3>
+              <p>Every result gets automatically enriched: website scraped, email guessed and verified, lead score calculated from 6 signals. 75% of leads come back with a confirmed email.</p>
+            </div>
+          </div>
+          <div class="step reveal reveal-delay-3">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>Export</h3>
+              <p>One click exports your full list to Excel or CSV — business name, address, phone, website, email, score. Ready to paste into any CRM or cold email tool.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="demo-panel">
+          <div class="demo-panel-header">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <span>Lusovex Suite — Lead Search</span>
+          </div>
+          <div class="demo-panel-body">
+            <div class="demo-tabs">
+              <div class="demo-tab active">Search</div>
+              <div class="demo-tab">Enrich</div>
+              <div class="demo-tab">Export</div>
+            </div>
+            <div class="demo-section-title">Target</div>
+            <div class="demo-row">
+              <div class="demo-field">
+                <span class="demo-field-icon">🏢</span>
+                <span>Advogados</span>
+              </div>
+              <div class="demo-field">
+                <span class="demo-field-icon">📍</span>
+                <span>Porto, Portugal</span>
+              </div>
+              <div class="demo-run-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="white"><path d="M2 2L10 6L2 10V2Z"/></svg>
+                Run
+              </div>
+            </div>
+            <div class="demo-progress">
+              <div class="demo-progress-fill"></div>
+            </div>
+            <div class="demo-progress-label">Enriching emails... 15 / 20 complete</div>
+            <div class="demo-mini-row head">
+              <span>Business</span>
+              <span>Email</span>
+              <span>City</span>
+              <span>Score</span>
+            </div>
+            <div class="demo-mini-row">
+              <span>Ferreira & Assoc.</span>
+              <span class="found">✓ verified</span>
+              <span>Porto</span>
+              <span><div class="pill pill-green" style="font-size:9px">94</div></span>
+            </div>
+            <div class="demo-mini-row">
+              <span>Lopes Advocacia</span>
+              <span class="found">✓ verified</span>
+              <span>Porto</span>
+              <span><div class="pill pill-green" style="font-size:9px">88</div></span>
+            </div>
+            <div class="demo-mini-row">
+              <span>Studio Legal PT</span>
+              <span class="found">✓ verified</span>
+              <span>Matosinhos</span>
+              <span><div class="pill pill-blue" style="font-size:9px">71</div></span>
+            </div>
+            <div class="demo-mini-row">
+              <span>Costa & Filhos</span>
+              <span style="color:#fbbf24; font-size:11px; font-family:'Inter',sans-serif">~ checking</span>
+              <span>Gaia</span>
+              <span><div class="pill pill-yellow" style="font-size:9px">65</div></span>
+            </div>
+            <div class="demo-mini-row">
+              <span>Aljubarrota Law</span>
+              <span class="found">✓ verified</span>
+              <span>Porto</span>
+              <span><div class="pill pill-green" style="font-size:9px">79</div></span>
+            </div>
+            <div style="margin-top:14px; padding-top:12px; border-top: 1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; color:rgba(255,255,255,0.3); font-family:'Inter',sans-serif">15/20 emails found · 1m 34s</span>
+              <div style="display:flex; gap:6px;">
+                <div style="background:rgba(45,106,79,0.2); border:1px solid rgba(45,106,79,0.3); border-radius:5px; padding:4px 10px; font-size:10px; font-weight:700; color:#60d4a0; font-family:'Space Grotesk',sans-serif;">↓ CSV</div>
+                <div style="background:rgba(45,106,79,0.2); border:1px solid rgba(45,106,79,0.3); border-radius:5px; padding:4px 10px; font-size:10px; font-weight:700; color:#60d4a0; font-family:'Space Grotesk',sans-serif;">↓ Excel</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Features ───────────────────────────────────────────── -->
+<section id="features">
+  <div class="container">
+    <div class="features-header reveal">
+      <div class="section-label">Features</div>
+      <h2>Everything a prospecting team needs</h2>
+      <p>Six tools in one dashboard. No integrations required.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🗺️</div>
+        <h3>Google Maps Search</h3>
+        <p>Search any business type across any city or region. Your own API key means no per-search fees and full control over your data.</p>
+        <span class="feature-tag">BYOK — Bring Your Own Key</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">📧</div>
+        <h3>Email Enrichment</h3>
+        <p>Multi-source email discovery: website scraping, pattern guessing, MX validation. 75% average hit rate across tested niches.</p>
+        <span class="feature-tag">75% hit rate</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">📊</div>
+        <h3>Excel & CSV Export</h3>
+        <p>One-click export to formatted Excel or CSV. Fields include name, address, phone, website, email, and lead score. CRM-ready.</p>
+        <span class="feature-tag">Instant export</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">⭐</div>
+        <h3>Lead Scoring</h3>
+        <p>Automatic 0–100 score based on website quality, review count, email availability, social presence, and more. Focus on the best leads first.</p>
+        <span class="feature-tag">6-signal scoring</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🏷️</div>
+        <h3>Status Tracking</h3>
+        <p>Tag leads as New, Contacted, Replied, or Closed. Built-in pipeline view keeps your outreach organised without a separate CRM.</p>
+        <span class="feature-tag">Built-in CRM-lite</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">🌍</div>
+        <h3>Multi-City Batching</h3>
+        <p>Queue searches across multiple cities in one run. Wake up to 200 enriched leads across 10 cities. Runs locally while you sleep.</p>
+        <span class="feature-tag">Batch mode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Pricing ────────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-label">Pricing</div>
+      <h2>Simple, flat pricing</h2>
+      <p>No per-credit limits. No surprise overages. Cancel any time.</p>
+    </div>
+    <div class="billing-toggle reveal">
+      <span class="toggle-label active" id="label-monthly">Monthly</span>
+      <div class="toggle-switch" id="billing-toggle" onclick="toggleBilling()">
+        <div class="toggle-knob"></div>
+      </div>
+      <span class="toggle-label" id="label-annual">Annual</span>
+      <span class="save-badge">Save 2 months</span>
+    </div>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="plan-card reveal reveal-delay-1">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="plan-currency">€</span>
+          <span class="plan-amount" data-monthly="12" data-annual="10">12</span>
+          <span class="plan-period">/mo</span>
+        </div>
+        <p class="plan-desc">For solo founders and freelancers testing outbound prospecting.</p>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="check-icon">✓</span>Google Maps lead scraper</li>
+          <li><span class="check-icon">✓</span>Dashboard with status tracking</li>
+          <li><span class="check-icon">✓</span>CSV & Excel export</li>
+          <li><span class="check-icon">✓</span>Up to 500 leads/month</li>
+          <li><span class="check-icon">✓</span>1 seat</li>
+          <li><span class="check-icon">✓</span>Email support</li>
+        </ul>
+        <a href="#" class="plan-cta plan-cta-outline">Get Starter →</a>
+      </div>
+      <!-- Pro (highlighted) -->
+      <div class="plan-card highlighted reveal reveal-delay-2">
+        <div class="plan-popular">⭐ Best Value</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">
+          <span class="plan-currency">€</span>
+          <span class="plan-amount" data-monthly="24" data-annual="20">24</span>
+          <span class="plan-period">/mo</span>
+        </div>
+        <p class="plan-desc">For sales teams that want verified emails and intelligent lead scoring.</p>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="check-icon">✓</span>Everything in Starter</li>
+          <li><span class="check-icon">✓</span>Email enrichment (75% hit rate)</li>
+          <li><span class="check-icon">✓</span>Lead scoring engine</li>
+          <li><span class="check-icon">✓</span>Multi-city batch mode</li>
+          <li><span class="check-icon">✓</span>Up to 2,000 leads/month</li>
+          <li><span class="check-icon">✓</span>3 seats</li>
+          <li><span class="check-icon">✓</span>Priority support</li>
+        </ul>
+        <a href="#" class="plan-cta plan-cta-solid">Get Pro →</a>
+      </div>
+      <!-- Agency -->
+      <div class="plan-card reveal reveal-delay-3">
+        <div class="plan-name">Agency</div>
+        <div class="plan-price">
+          <span class="plan-currency">€</span>
+          <span class="plan-amount" data-monthly="49" data-annual="40">49</span>
+          <span class="plan-period">/mo</span>
+        </div>
+        <p class="plan-desc">For agencies and growth teams running outreach at scale across clients.</p>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="check-icon">✓</span>Everything in Pro</li>
+          <li><span class="check-icon">✓</span>Cold email templates library</li>
+          <li><span class="check-icon">✓</span>Outreach sequencer</li>
+          <li><span class="check-icon">✓</span>Unlimited leads</li>
+          <li><span class="check-icon">✓</span>5 seats</li>
+          <li><span class="check-icon">✓</span>White-label export</li>
+          <li><span class="check-icon">✓</span>Dedicated onboarding</li>
+        </ul>
+        <a href="#" class="plan-cta plan-cta-outline">Get Agency →</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">
+      All plans include a <strong>14-day free trial</strong>. No credit card required. Cancel any time with one click.
+    </p>
+  </div>
+</section>
+
+<!-- ─── Social Proof ───────────────────────────────────────── -->
+<section id="proof">
+  <div class="container">
+    <div class="proof-header reveal">
+      <div class="section-label" style="color: var(--crimson)">Results</div>
+      <h2>The numbers speak</h2>
+      <p>Real outcomes from real prospecting workflows.</p>
+    </div>
+    <div class="proof-stats">
+      <div class="proof-stat reveal reveal-delay-1">
+        <span class="proof-stat-num">20<em> leads</em></span>
+        <span class="proof-stat-label">generated in under 2 minutes</span>
+      </div>
+      <div class="proof-stat reveal reveal-delay-2">
+        <span class="proof-stat-num">75<em>%</em></span>
+        <span class="proof-stat-label">average email hit rate</span>
+      </div>
+      <div class="proof-stat reveal reveal-delay-3">
+        <span class="proof-stat-num">€<em>0</em></span>
+        <span class="proof-stat-label">cost per API search (BYOK)</span>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I used to spend a full morning building prospect lists. Now it's 5 minutes before my coffee cools down. The email enrichment alone saves me €80/mo over Hunter."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: #3b82f6;">R</div>
+          <div class="author-info">
+            <strong>Ricardo M.</strong>
+            <span>Freelance Marketing Consultant, Lisbon</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We run outbound for 6 clients. Lusovex replaced our Apollo subscription entirely. The multi-city batch mode is the killer feature — wake up to 300 fresh leads."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: var(--crimson);">S</div>
+          <div class="author-info">
+            <strong>Sara K.</strong>
+            <span>Agency Owner, Porto</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Runs on my own laptop, my own API key. No one owns my data. The lead scoring is surprisingly accurate — the top-scored leads convert 3x better."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: var(--green);">T</div>
+          <div class="author-info">
+            <strong>Tomas B.</strong>
+            <span>B2B SaaS Founder, Madrid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ────────────────────────────────────────────────── -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="section-label">FAQ</div>
+      <h2>Common questions</h2>
+      <p>Everything you need to know before getting started.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need a Google API key?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Yes — and that's a feature, not a bug. By using your own Google Maps API key (BYOK), you control your costs and your data. Google provides $200/month in free Maps API credits, which is more than enough for most users. Lusovex never proxies your searches through our servers, so there are zero per-credit charges from us.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is Lusovex GDPR compliant?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Lusovex collects publicly available business data — names, addresses, websites, and publicly listed contact information — which is generally permissible under GDPR for B2B prospecting with a legitimate interest basis. The software runs locally on your machine; no lead data is ever stored on our servers. You remain the data controller and are responsible for how you use the data in your outreach.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What cities and countries does it work in?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Anywhere Google Maps has business listings — which is virtually every city globally. Lusovex has been tested across Portugal, Spain, France, the UK, Germany, Brazil, and the US. If a business shows up on Google Maps, Lusovex can find it. There are no geographic restrictions built into the software.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I export to my CRM?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. Lusovex exports to CSV and Excel (XLSX) with standardised column headers that are directly importable into HubSpot, Pipedrive, Salesforce, Notion, Airtable, and any other CRM that accepts CSV. The Agency plan also includes one-click formatting presets for the most popular CRMs.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What sources does the email enrichment use?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Email enrichment works in three layers: (1) direct scraping of the business website's contact pages, (2) pattern-based guessing using common business email formats combined with MX record validation, and (3) cross-referencing social and directory profiles. Only emails that pass SMTP verification are marked as "verified". This multi-layer approach is why we consistently hit 75%+ on tested niches.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ────────────────────────────────────────────────── -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="section-label" style="justify-content:center; display:flex; margin-bottom:20px">Start today</div>
+      <h2>Start finding leads today</h2>
+      <p>20 leads in 2 minutes. 75% with verified emails. No Apollo subscription required.</p>
+      <div class="cta-actions">
+        <a href="#pricing" class="btn btn-primary" style="font-size:16px; padding:16px 32px;">
+          Get started free →
+        </a>
+        <a href="#demo" class="btn btn-outline" style="font-size:16px; padding:16px 32px;">
+          See how it works
+        </a>
+      </div>
+      <p class="cta-guarantee">
+        <strong>14-day free trial.</strong> No credit card. Cancel any time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ─────────────────────────────────────────────── -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="font-size:20px;">
+          <div class="nav-logo-icon">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+              <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="9" cy="9" r="2" fill="white"/>
+            </svg>
+          </div>
+          Lusovex<span>.</span>
+        </a>
+        <p>B2B prospecting engine for sales teams that need results, not spreadsheets. Built for speed. Priced for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#demo">How It Works</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Affiliates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">GDPR</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lusovex. All rights reserved.</span>
+      <span class="footer-tagline">Ventures that compound.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Scripts ─────────────────────────────────────────────── -->
+<script>
+  // ── Nav scroll behavior
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── Mobile menu
+  function openMobile() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobile() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ── Animated counters
+  function animateCounter(el, target, duration, suffix) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start);
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+  const heroObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounter(document.getElementById('counter-leads'), 20, 1200);
+      animateCounter(document.getElementById('counter-emails'), 75, 1800);
+      animateCounter(document.getElementById('counter-cost'), 0, 400);
+      heroObs.disconnect();
+    }
+  }, { threshold: 0.3 });
+  heroObs.observe(document.getElementById('hero'));
+
+  // ── FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Billing toggle
+  let isAnnual = false;
+  function toggleBilling() {
+    isAnnual = !isAnnual;
+    const toggle = document.getElementById('billing-toggle');
+    toggle.classList.toggle('annual', isAnnual);
+    document.getElementById('label-monthly').classList.toggle('active', !isAnnual);
+    document.getElementById('label-annual').classList.toggle('active', isAnnual);
+    document.querySelectorAll('.plan-amount').forEach(el => {
+      el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+    });
+  }
+</script>
+</body>
+</html>
