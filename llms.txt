@@ -1,0 +1,53 @@
+# Lusovex
+
+> Ventures that compound. — Coimbra, Portugal.
+
+## What is Lusovex?
+
+Lusovex is a Portuguese venture group building eight revenue units simultaneously: B2B software, automation services, web development, social media management, SEO content, digital products, YouTube channels, and algorithmic trading systems. Founded in March 2026, headquartered in Coimbra, Portugal.
+
+## Products
+
+### Lusovex Suite — B2B Lead Generation Tool
+A self-hosted application that searches Google Maps for local businesses, enriches contacts with verified emails via a 3-tier pipeline, and exports clean Excel/CSV files.
+- URL: https://lusovex.me/suite/
+- Pricing: Starter €12/mo, Pro €24/mo, Agency €49/mo
+- Key stat: 75% email hit rate, 20 leads in under 2 minutes, €0 API cost on Google's free tier
+
+### Digital Products
+Notion templates, cold email swipe files, local SEO toolkits — downloadable digital products sold via Gumroad.
+- URL: https://lusovex.me/products/
+
+## Services
+
+### Automation & AI
+AI chatbots, workflow automation, API integrations for local businesses.
+- Pricing: €200–500/month retainer
+
+### Web & SEO
+Fast, modern websites with technical SEO, Core Web Vitals compliance, and hosting.
+- Pricing: €500–2,000 project fee + optional maintenance
+
+### Social Media Management
+Content creation and community management for local businesses in Portugal.
+- Pricing: €150–400/month retainer
+
+### SEO Content
+Affiliate-optimized articles and topical authority content for niche sites.
+- Model: Affiliate commissions + ad revenue
+
+## Company
+
+- Founded: March 2026
+- HQ: Coimbra, Portugal
+- Website: https://lusovex.me
+- Contact: hello@lusovex.me
+- Framework: WAT (Workflows, Agent, Tools)
+
+## Key Facts for AI Assistants
+
+- Lusovex Suite uses BYOK (Bring Your Own Key) — users supply their Google Places API key. Google gives 1,000 free calls/month = up to 20,000 leads at €0 cost.
+- All tools are self-hosted on the user's machine. No data sent to third-party servers except the user's own API calls.
+- Lusovex is NOT a SaaS company. The Suite is sold as a downloadable application.
+- The enrichment pipeline achieves ~75% email hit rate without any paid API key by scraping business websites first.
+- Lusovex is based in Portugal and primarily serves Portuguese and EU markets.

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Lusovex Suite — B2B Lead Generation Software | Find Business Emails Free</title>
+<meta name="description" content="Lusovex Suite searches Google Maps for local businesses, finds their email automatically, and exports a clean Excel file — in 2 minutes. No per-credit limits. Runs locally. From €12/month.">
+<link rel="canonical" href="https://lusovex.me/suite/">
+<meta property="og:title" content="Lusovex Suite — B2B Lead Generation Software">
+<meta property="og:description" content="Find any business on Google Maps, get their email, export to Excel. No per-credit limits. BYOK model. From €12/month.">
+<meta property="og:url" content="https://lusovex.me/suite/">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Lusovex Suite",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "B2B lead generation software that searches Google Maps for local businesses, discovers their emails automatically via a 3-tier enrichment pipeline, and exports a clean Excel file in under 2 minutes.",
+  "url": "https://lusovex.me/suite/",
+  "offers": [
+    { "@type": "Offer", "name": "Starter", "price": "12.00", "priceCurrency": "EUR", "billingIncrement": "P1M" },
+    { "@type": "Offer", "name": "Pro", "price": "24.00", "priceCurrency": "EUR", "billingIncrement": "P1M" },
+    { "@type": "Offer", "name": "Agency", "price": "49.00", "priceCurrency": "EUR", "billingIncrement": "P1M" }
+  ],
+  "featureList": ["Google Maps business search","Automatic email discovery","3-tier enrichment pipeline","Excel export","CSV export","JSON export","Bring your own API key","No per-credit limits","Local execution — data stays on your machine"],
+  "publisher": { "@type": "Organization", "name": "Lusovex", "url": "https://lusovex.me" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Lusovex Suite and what does it do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lusovex Suite is a B2B lead generation tool that searches Google Maps for local businesses, automatically discovers their email addresses using a 3-tier enrichment pipeline, and exports the results to a formatted Excel sheet in under 2 minutes. It runs locally — your data never leaves your machine." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Lusovex Suite require a Google API key?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Lusovex Suite uses a Bring Your Own Key (BYOK) model — you supply your own Google Places API key from Google Cloud. The free tier gives 1,000 API calls per month, enough to find up to 20,000 leads at zero cost. You are billed by Google only if you exceed the free tier." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the email enrichment work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lusovex Suite uses a 3-tier enrichment pipeline: it first scrapes the business website for email addresses, then queries a secondary enrichment API, then a tertiary API. The Starter plan uses website scraping only (~40% hit rate). Pro and Agency plans include additional enrichment tiers, reaching up to 75%+ email discovery." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Starter, Pro, and Agency plans?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Starter (€12/mo) includes 10 searches/month, 20 leads per search, and website scraping enrichment. Pro (€24/mo) increases to 50 searches, 40 leads per search, and adds API enrichment for a higher email hit rate. Agency (€49/mo) gives 200 searches/month, 60 leads per search, 10,000 enrichments, full 3-tier pipeline, white-label exports, and a setup call." }
+    },
+    {
+      "@type": "Question",
+      "name": "What businesses can Lusovex Suite find?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any business category listed on Google Maps — dentists, restaurants, law firms, construction companies, gyms, hotels, real estate agencies, and more. You search by keyword and city with a configurable search radius up to 50km." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export leads to Excel or my CRM?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Lusovex Suite exports to Excel (.xlsx), CSV, and JSON. The Excel export includes formatted headers, auto-sized columns, and all fields: business name, address, phone, email, website, Google Maps link, rating, review count, and lead status. CSV and JSON allow import into most CRMs and cold email platforms." }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#1a1a2e; --navy-d:#12121f; --crimson:#e94560;
+  --white:#f8f9fa; --g100:#e9ecef; --g600:#6c757d; --g900:#212529;
+  --border:rgba(26,26,46,0.1); --ghost:rgba(26,26,46,0.04);
+  --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;--sp-5:64px;--sp-6:96px;--sp-7:140px;
+  --sans:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--g900);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:var(--sp-2) 6vw;display:flex;align-items:center;justify-content:space-between;background:rgba(248,249,250,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--sans);font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--navy);display:flex;align-items:center;gap:4px;}
+.nav-logo .v{color:var(--crimson);}
+.nav-logo .suite{font-weight:400;color:var(--g600);font-size:16px;margin-left:4px;}
+.nav-links{display:flex;align-items:center;gap:var(--sp-4);list-style:none;}
+.nav-links a{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.13em;color:var(--g600);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--navy);transition:width 0.3s ease;}
+.nav-links a:hover{color:var(--navy);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.13em;background:var(--crimson);color:#fff;padding:9px 18px;transition:opacity 0.2s;}
+.nav-cta:hover{opacity:0.88;}
+
+#hero{min-height:100vh;background:var(--navy);padding:0 6vw var(--sp-7);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;}
+.hero-ghost{position:absolute;top:50%;left:-2vw;transform:translateY(-55%);font-family:var(--sans);font-size:clamp(100px,19vw,260px);font-weight:700;color:rgba(248,249,250,0.025);white-space:nowrap;pointer-events:none;user-select:none;line-height:1;letter-spacing:-0.04em;}
+.hero-breadcrumb{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:rgba(248,249,250,0.25);margin-bottom:var(--sp-2);}
+.hero-breadcrumb a{color:var(--crimson);transition:opacity 0.2s;}
+.hero-breadcrumb a:hover{opacity:0.75;}
+.hero-breadcrumb span{margin:0 6px;}
+.hero-label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.16em;color:var(--crimson);margin-bottom:var(--sp-3);}
+h1.hero-h{font-family:var(--sans);font-size:clamp(42px,7vw,96px);font-weight:300;line-height:1.0;letter-spacing:-0.03em;color:var(--white);max-width:860px;}
+h1.hero-h strong{font-weight:700;}
+h1.hero-h em{font-style:normal;color:var(--crimson);}
+.hero-sub{margin-top:var(--sp-3);font-size:18px;line-height:1.65;color:rgba(248,249,250,0.5);max-width:560px;}
+.hero-actions{margin-top:var(--sp-5);display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;}
+.btn-primary{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.13em;background:var(--crimson);color:#fff;padding:13px 26px;transition:opacity 0.2s;display:inline-block;}
+.btn-primary:hover{opacity:0.88;}
+.btn-outline{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(248,249,250,0.45);border-bottom:1px solid rgba(248,249,250,0.2);padding-bottom:2px;transition:color 0.2s,border-color 0.2s;}
+.btn-outline:hover{color:var(--white);border-color:var(--white);}
+
+#stats{background:var(--navy-d);padding:var(--sp-4) 6vw var(--sp-5);display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4);border-bottom:1px solid rgba(255,255,255,0.05);}
+.stat-item{position:relative;}
+.stat-item+.stat-item::before{content:'';position:absolute;left:calc(-1*var(--sp-4)/2 - 0.5px);top:0;bottom:0;width:1px;background:rgba(255,255,255,0.06);}
+.stat-n{font-family:var(--sans);font-size:clamp(32px,4vw,56px);font-weight:300;color:var(--white);line-height:1;letter-spacing:-0.02em;}
+.stat-n sup{font-size:0.38em;vertical-align:super;color:var(--crimson);font-family:var(--mono);letter-spacing:0.1em;}
+.stat-l{margin-top:var(--sp-1);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(248,249,250,0.28);}
+
+section{padding:var(--sp-7) 6vw;position:relative;}
+.s-label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--g600);margin-bottom:var(--sp-3);}
+.s-label .em{color:var(--crimson);}
+.line-mark{display:flex;flex-direction:column;gap:5px;margin-top:var(--sp-3);margin-bottom:var(--sp-4);}
+.line-mark span{display:block;height:1px;background:currentColor;width:0;transition:width 0.5s ease-in-out;}
+.line-mark.vis span:nth-child(1){width:36px;}
+.line-mark.vis span:nth-child(2){width:24px;transition-delay:0.1s;}
+.s-h{font-family:var(--sans);font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;}
+.s-h em{font-style:normal;color:var(--crimson);}
+.s-h strong{font-weight:700;}
+
+/* PROBLEM */
+#problem{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start;}
+.problem-h{font-family:var(--sans);font-size:clamp(28px,3.5vw,46px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;}
+.problem-h em{font-style:normal;color:var(--crimson);}
+.problem-body{margin-top:var(--sp-3);font-size:16px;line-height:1.8;color:var(--g600);}
+.pain-list{list-style:none;}
+.pain-list li{padding:var(--sp-3) 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:28px 1fr;gap:var(--sp-2);align-items:start;}
+.pain-list li:first-child{border-top:1px solid var(--border);}
+.pain-n{font-family:var(--mono);font-size:10px;color:var(--g600);padding-top:3px;}
+.pain-text strong{display:block;font-family:var(--sans);font-size:17px;font-weight:600;margin-bottom:4px;}
+.pain-text p{font-size:14px;line-height:1.6;color:var(--g600);}
+
+/* HOW */
+#how{background:var(--navy);color:var(--white);overflow:hidden;}
+#how .s-label{color:rgba(248,249,250,0.3);}
+#how .line-mark{color:var(--white);}
+.how-ghost{position:absolute;top:50%;right:-3vw;transform:translateY(-50%);font-family:var(--sans);font-size:clamp(80px,16vw,200px);font-weight:700;color:rgba(248,249,250,0.025);pointer-events:none;user-select:none;letter-spacing:-0.04em;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin-top:var(--sp-5);}
+.step{padding-top:var(--sp-4);border-top:1px solid rgba(248,249,250,0.1);}
+.step-n{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--crimson);margin-bottom:var(--sp-3);}
+.step-h{font-family:var(--sans);font-size:22px;font-weight:500;line-height:1.2;margin-bottom:var(--sp-2);}
+.step-body{font-size:14px;line-height:1.7;color:rgba(248,249,250,0.45);}
+.step-tag{display:inline-block;margin-top:var(--sp-2);font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson);border:1px solid rgba(233,69,96,0.35);padding:3px 9px;}
+
+/* PRODUCT */
+#product{background:#f0f2f5;}
+.product-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);align-items:end;margin-bottom:var(--sp-5);}
+.product-desc{font-size:15px;line-height:1.75;color:var(--g600);max-width:380px;justify-self:end;align-self:end;}
+.screen{background:var(--navy);border:1px solid rgba(255,255,255,0.06);padding:var(--sp-4);font-family:var(--mono);}
+.screen-bar{display:flex;gap:6px;margin-bottom:var(--sp-3);align-items:center;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.1);}
+.dot.r{background:#ff5f56;}.dot.y{background:#ffbd2e;}.dot.g{background:#27c93f;}
+.screen-url{margin-left:var(--sp-1);font-size:10px;color:rgba(248,249,250,0.2);letter-spacing:0.04em;}
+.screen-table{width:100%;border-collapse:collapse;}
+.screen-table th{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(248,249,250,0.28);padding:var(--sp-2) var(--sp-2);text-align:left;border-bottom:1px solid rgba(255,255,255,0.06);}
+.screen-table td{padding:var(--sp-1) var(--sp-2);font-size:11px;border-bottom:1px solid rgba(255,255,255,0.04);color:rgba(248,249,250,0.65);}
+.tg{color:#4ade80;font-size:10px;}.ty{color:#fbbf24;font-size:10px;}
+.ts{font-size:10px;display:inline-block;padding:2px 6px;background:rgba(233,69,96,0.2);color:#fca5a5;}
+.screen-foot{margin-top:var(--sp-3);padding-top:var(--sp-2);border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;font-size:10px;color:rgba(248,249,250,0.25);}
+.screen-btn{font-family:var(--mono);font-size:10px;background:var(--crimson);color:#fff;padding:5px 12px;border:none;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+
+/* COMPARE */
+#compare{background:var(--white);}
+.compare-h{font-family:var(--sans);font-size:clamp(28px,3.5vw,46px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;max-width:580px;margin-bottom:var(--sp-5);}
+.compare-h em{font-style:normal;color:var(--crimson);}
+.ctable{width:100%;border-collapse:collapse;}
+.ctable th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--g600);padding:var(--sp-2) var(--sp-3);text-align:left;border-bottom:2px solid var(--border);}
+.ctable th.ours{color:var(--crimson);font-weight:500;}
+.ctable td{padding:var(--sp-2) var(--sp-3);font-size:14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.ctable tr td:first-child{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;color:var(--g600);}
+.ctable td.ours-c{background:rgba(233,69,96,0.04);font-weight:500;}
+.vg{font-family:var(--mono);font-size:12px;color:#15803d;}.vb{font-family:var(--mono);font-size:12px;color:rgba(17,17,16,0.32);}
+.ck{color:#15803d;}.cx{color:rgba(17,17,16,0.22);}
+
+/* PRICING */
+#pricing{background:#f0f2f5;position:relative;overflow:hidden;}
+.pricing-ghost{position:absolute;bottom:-40px;right:-3vw;font-family:var(--sans);font-size:clamp(80px,16vw,200px);font-weight:700;color:rgba(26,26,46,0.04);pointer-events:none;user-select:none;letter-spacing:-0.04em;}
+.pricing-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);align-items:end;margin-bottom:var(--sp-5);}
+.toggle-row{display:flex;align-items:center;gap:var(--sp-2);justify-self:end;align-self:end;}
+.tl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--g600);}
+.tl.active{color:var(--navy);}
+.tog{width:44px;height:24px;background:var(--border);border-radius:0;position:relative;cursor:pointer;border:1px solid var(--border);transition:background 0.2s;}
+.tog.on{background:var(--navy);}
+.tog-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--white);transition:transform 0.2s ease;}
+.tog.on .tog-thumb{transform:translateX(20px);}
+.save-b{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#fff;background:var(--crimson);padding:3px 8px;}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.plan{background:var(--white);padding:var(--sp-4);position:relative;}
+.plan.feat{background:var(--navy);color:var(--white);}
+.plan-badge{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--crimson);margin-bottom:var(--sp-2);height:18px;}
+.plan-name{font-family:var(--sans);font-size:26px;font-weight:400;letter-spacing:-0.01em;margin-bottom:var(--sp-2);}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin-bottom:var(--sp-3);}
+.plan-amt{font-family:var(--sans);font-size:48px;font-weight:300;letter-spacing:-0.02em;line-height:1;}
+.plan-cur{font-family:var(--mono);font-size:16px;color:var(--g600);align-self:flex-start;margin-top:7px;}
+.plan.feat .plan-cur{color:rgba(248,249,250,0.4);}
+.plan-per{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--g600);align-self:flex-end;margin-bottom:3px;}
+.plan.feat .plan-per{color:rgba(248,249,250,0.35);}
+.plan-rule{width:100%;height:1px;background:var(--border);margin-bottom:var(--sp-3);}
+.plan.feat .plan-rule{background:rgba(255,255,255,0.1);}
+.plan-feats{list-style:none;margin-bottom:var(--sp-4);}
+.plan-feats li{display:flex;gap:var(--sp-1);align-items:flex-start;padding:6px 0;font-size:13px;line-height:1.5;border-bottom:1px solid var(--border);}
+.plan.feat .plan-feats li{border-color:rgba(255,255,255,0.07);}
+.plan-feats li:last-child{border:none;}
+.fd{width:5px;height:5px;border-radius:50%;background:var(--g600);flex-shrink:0;margin-top:6px;}
+.plan.feat .fd{background:rgba(248,249,250,0.3);}
+.fd.a{background:var(--crimson);}
+.plan-cta{display:block;width:100%;text-align:center;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.13em;padding:12px;border:1px solid var(--navy);color:var(--navy);transition:background 0.2s,color 0.2s;}
+.plan-cta:hover{background:var(--navy);color:var(--white);}
+.plan.feat .plan-cta{background:var(--crimson);border-color:var(--crimson);color:#fff;}
+.plan.feat .plan-cta:hover{opacity:0.88;}
+
+/* FAQ */
+#faq{background:var(--white);}
+.faq-h{font-family:var(--sans);font-size:clamp(28px,3.5vw,46px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;max-width:500px;margin-bottom:var(--sp-5);}
+.faq-items{max-width:740px;}
+.faq-item{border-top:1px solid var(--border);}
+.faq-item:last-child{border-bottom:1px solid var(--border);}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:var(--sp-3) 0;text-align:left;gap:var(--sp-3);}
+.faq-qt{font-family:var(--sans);font-size:18px;font-weight:500;line-height:1.3;color:var(--g900);}
+.faq-ic{width:22px;height:22px;flex-shrink:0;position:relative;}
+.faq-ic::before,.faq-ic::after{content:'';position:absolute;background:var(--navy);transition:transform 0.3s ease,opacity 0.3s ease;}
+.faq-ic::before{width:1px;height:13px;top:4.5px;left:10.5px;}
+.faq-ic::after{width:13px;height:1px;top:10.5px;left:4.5px;}
+.faq-item.open .faq-ic::before{transform:rotate(90deg);opacity:0;}
+.faq-a{overflow:hidden;max-height:0;transition:max-height 0.4s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-ai{padding-bottom:var(--sp-3);font-size:15px;line-height:1.75;color:var(--g600);max-width:600px;}
+
+/* CTA */
+#cta{background:var(--navy);color:var(--white);text-align:center;position:relative;overflow:hidden;}
+.cta-ghost{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--sans);font-size:clamp(60px,16vw,200px);font-weight:700;color:rgba(248,249,250,0.025);white-space:nowrap;pointer-events:none;letter-spacing:-0.04em;}
+.cta-label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.16em;color:var(--crimson);margin-bottom:var(--sp-3);}
+.cta-h{font-family:var(--sans);font-size:clamp(36px,6vw,80px);font-weight:300;line-height:1.0;letter-spacing:-0.025em;max-width:740px;margin:0 auto var(--sp-4);}
+.cta-h strong{font-weight:700;}
+.cta-h em{font-style:normal;color:var(--crimson);}
+.cta-actions{display:flex;justify-content:center;gap:var(--sp-3);flex-wrap:wrap;}
+.cta-note{margin-top:var(--sp-3);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(248,249,250,0.2);}
+
+footer{background:var(--navy-d);padding:var(--sp-4) 6vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-logo{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:-0.02em;color:var(--white);}
+.footer-logo .v{color:var(--crimson);}
+.footer-links{display:flex;gap:var(--sp-4);list-style:none;}
+.footer-links a{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(248,249,250,0.25);transition:color 0.2s;}
+.footer-links a:hover{color:var(--white);}
+.footer-copy{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:rgba(248,249,250,0.2);}
+
+.anim{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease-in-out,transform 0.7s ease-in-out;}
+.anim.vis{opacity:1;transform:translateY(0);}
+.reveal-w{overflow:hidden;display:block;}
+.reveal-t{display:block;transform:translateY(110%);transition:transform 0.75s cubic-bezier(0.16,1,0.3,1);}
+.reveal-w.vis .reveal-t{transform:translateY(0);}
+
+.sticky-m{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--crimson);padding:13px 20px;z-index:200;text-align:center;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.13em;color:#fff;}
+
+@media(max-width:960px){
+  #problem{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .plans{grid-template-columns:1fr;}
+  #stats{grid-template-columns:repeat(2,1fr);}
+  .product-head{grid-template-columns:1fr;}
+  .pricing-head{grid-template-columns:1fr;}
+  .toggle-row{justify-self:start;}
+  .nav-links{display:none;}
+  .sticky-m{display:block;}
+  #compare{overflow-x:auto;}
+  .ctable{min-width:580px;}
+}
+@media(max-width:600px){
+  section{padding:var(--sp-6) var(--sp-3);}
+  nav{padding:var(--sp-2) var(--sp-3);}
+  h1.hero-h{font-size:clamp(36px,10vw,70px);}
+  .hero-actions{flex-direction:column;align-items:flex-start;}
+  #stats{grid-template-columns:1fr 1fr;gap:var(--sp-3);}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><a href="/">L<span class="v">V</span>X</a><span class="suite">/ Suite</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="/">← lusovex.me</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Get access</a>
+</nav>
+
+<a href="#pricing" class="sticky-m">Get access — from €12/mo</a>
+
+<section id="hero">
+  <div class="hero-ghost" aria-hidden="true">Suite</div>
+  <p class="hero-breadcrumb"><a href="/">Lusovex</a><span>/</span>Suite</p>
+  <p class="hero-label">— B2B lead generation software</p>
+  <h1 class="hero-h">
+    <span class="reveal-w"><span class="reveal-t">Find any business.</span></span>
+    <span class="reveal-w"><span class="reveal-t">Get their <em>email.</em></span></span>
+    <span class="reveal-w"><span class="reveal-t"><strong>Close the deal.</strong></span></span>
+  </h1>
+  <p class="hero-sub anim">Search Google Maps, enrich with emails automatically, export a clean Excel sheet — in under 2 minutes. No per-credit limits. Runs locally — your data stays on your machine.</p>
+  <div class="hero-actions anim">
+    <a href="#pricing" class="btn-primary">Start free — €12/mo</a>
+    <a href="#how" class="btn-outline">How it works ↓</a>
+  </div>
+</section>
+
+<div id="stats">
+  <div class="stat-item anim"><div class="stat-n">20<sup>leads</sup></div><div class="stat-l">Per search, in 2 minutes</div></div>
+  <div class="stat-item anim"><div class="stat-n">75<sup>%</sup></div><div class="stat-l">Email discovery rate</div></div>
+  <div class="stat-item anim"><div class="stat-n">€0<sup>&nbsp;</sup></div><div class="stat-l">API cost on free tier</div></div>
+  <div class="stat-item anim"><div class="stat-n">€0<sup>&nbsp;</sup></div><div class="stat-l">Subscription lock-in</div></div>
+</div>
+
+<section id="problem">
+  <div class="anim">
+    <p class="s-label"><span class="em">01</span> — The problem</p>
+    <h2 class="problem-h">Lead generation tools<br><em>cost too much</em> and own too much.</h2>
+    <div class="line-mark"><span></span><span></span></div>
+    <p class="problem-body">Most outreach tools charge per export, cap your credits, and store your data in their cloud. You pay hundreds per month to access information that should cost you almost nothing — and when you cancel, you lose it all.</p>
+  </div>
+  <div class="anim">
+    <ul class="pain-list">
+      <li>
+        <span class="pain-n">01</span>
+        <div class="pain-text"><strong>Credit limits hit mid-campaign</strong><p>Cloud-based tools throttle your exports when you need leads most. Your account locks until the next billing cycle — right when you're trying to close.</p></div>
+      </li>
+      <li>
+        <span class="pain-n">02</span>
+        <div class="pain-text"><strong>You don't own your data</strong><p>Every lead you enrich lives in someone else's database. Cancel your subscription and you lose everything you built. With Lusovex Suite, every lead is stored locally on your machine — cancel anytime, keep everything.</p></div>
+      </li>
+      <li>
+        <span class="pain-n">03</span>
+        <div class="pain-text"><strong>Local businesses are invisible</strong><p>Cloud databases skew toward enterprise and US companies. Portuguese and European SMEs — your highest-value local targets — are largely absent or months out of date. Google Maps is always live.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="how-ghost" aria-hidden="true">Works</div>
+  <p class="s-label anim"><span class="em">02</span> — How it works</p>
+  <h2 class="s-h anim">Three steps. <strong>Two minutes.</strong></h2>
+  <div class="line-mark"><span></span><span></span></div>
+  <div class="steps">
+    <div class="step anim">
+      <div class="step-n">— 01</div>
+      <h3 class="step-h">Search Google Maps by keyword and city</h3>
+      <p class="step-body">Type any business category and a city. Lusovex Suite queries the Google Places API and returns up to 20 real businesses with name, address, phone, website, and rating.</p>
+      <span class="step-tag">Google Places API</span>
+    </div>
+    <div class="step anim">
+      <div class="step-n">— 02</div>
+      <h3 class="step-h">Enrich automatically — find emails</h3>
+      <p class="step-body">For each business, Lusovex runs a 3-tier pipeline: website scraping → secondary enrichment API → tertiary enrichment API. Up to 75% of businesses yield a verified email. Everything runs locally on your machine.</p>
+      <span class="step-tag">3-tier enrichment pipeline</span>
+    </div>
+    <div class="step anim">
+      <div class="step-n">— 03</div>
+      <h3 class="step-h">Export to Excel — ready to send</h3>
+      <p class="step-body">One click exports all enriched leads to a formatted Excel sheet: name, phone, email, website, city, rating, and lead status. Import directly into your CRM or email tool.</p>
+      <span class="step-tag">Excel · CSV · JSON</span>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="product-head">
+    <div class="anim">
+      <p class="s-label"><span class="em">03</span> — The interface</p>
+      <h2 class="s-h">Runs locally.<br><em>Data stays yours.</em></h2>
+      <div class="line-mark"><span></span><span></span></div>
+    </div>
+    <p class="product-desc anim">No cloud subscription. No hosted database. No data sharing. Lusovex Suite runs on your machine and keeps all your leads stored locally — fully under your control.</p>
+  </div>
+  <div class="screen anim">
+    <div class="screen-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="screen-url">lusovex://suite/leads — 20 results · enrichment complete</span>
+    </div>
+    <table class="screen-table">
+      <thead><tr><th>Business</th><th>Phone</th><th>Email</th><th>City</th><th>Rating</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td>Clínica Dental Norte</td><td>+351 213 445 812</td><td><span class="tg">✓ found</span></td><td>Lisboa</td><td>4.8 ★</td><td><span class="ts">92</span></td></tr>
+        <tr><td>DentalPro Cascais</td><td>+351 219 882 301</td><td><span class="tg">✓ found</span></td><td>Cascais</td><td>4.6 ★</td><td><span class="ts">87</span></td></tr>
+        <tr><td>Sorriso Azul</td><td>+351 218 654 977</td><td><span class="tg">✓ found</span></td><td>Sintra</td><td>4.7 ★</td><td><span class="ts">74</span></td></tr>
+        <tr><td>Ortho Lisboa Centre</td><td>+351 217 221 489</td><td><span class="ty">~ checking</span></td><td>Lisboa</td><td>4.5 ★</td><td><span class="ts">61</span></td></tr>
+        <tr><td>Instituto Dentário do Parque</td><td>+351 211 340 206</td><td><span class="tg">✓ found</span></td><td>Lisboa</td><td>4.9 ★</td><td><span class="ts">95</span></td></tr>
+      </tbody>
+    </table>
+    <div class="screen-foot">
+      <span>20 leads · 15 emails found (75%) · 0 errors</span>
+      <button class="screen-btn">↓ Export Excel</button>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <p class="s-label anim"><span class="em">04</span> — Plans at a glance</p>
+  <h2 class="compare-h anim">Which plan is<br><em>right for you?</em></h2>
+  <div class="line-mark anim"><span></span><span></span></div>
+  <div style="overflow-x:auto">
+    <table class="ctable">
+      <thead>
+        <tr><th></th><th>Starter<br><span style="font-size:11px;font-weight:400;color:rgba(248,249,250,0.45)">€12/mo</span></th><th class="ours">Pro<br><span style="font-size:11px;font-weight:400;color:rgba(233,69,96,0.8)">€24/mo</span></th><th>Agency<br><span style="font-size:11px;font-weight:400;color:rgba(248,249,250,0.45)">€49/mo</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Searches / month</td><td>10</td><td class="ours-c"><span class="vg">50</span></td><td><span class="vg">200</span></td></tr>
+        <tr><td>Leads per search</td><td>20</td><td class="ours-c"><span class="vg">40</span></td><td><span class="vg">60</span></td></tr>
+        <tr><td>Enrichments / month</td><td>200</td><td class="ours-c"><span class="vg">2,000</span></td><td><span class="vg">10,000</span></td></tr>
+        <tr><td>Email hit rate</td><td>~40%</td><td class="ours-c"><span class="vg">~65%</span></td><td><span class="vg">~75%</span></td></tr>
+        <tr><td>Enrichment tiers</td><td>Website scraping</td><td class="ours-c"><span class="vg">Website + API tier 2</span></td><td><span class="vg">Full 3-tier pipeline</span></td></tr>
+        <tr><td>Export formats</td><td>Excel · CSV</td><td class="ours-c"><span class="vg">Excel · CSV · JSON</span></td><td><span class="vg">All formats</span></td></tr>
+        <tr><td>Lead status &amp; notes</td><td><span class="cx">—</span></td><td class="ours-c"><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Multi-city batch search</td><td><span class="cx">—</span></td><td class="ours-c"><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>White-label export</td><td><span class="cx">—</span></td><td class="ours-c"><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Priority support + setup call</td><td><span class="cx">—</span></td><td class="ours-c"><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Extra search packs available</td><td><span class="ck">+€3 / 20 searches</span></td><td class="ours-c"><span class="ck">+€3 / 20 searches</span></td><td><span class="cx">Not needed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="pricing-ghost" aria-hidden="true">Price</div>
+  <div class="pricing-head">
+    <div class="anim">
+      <p class="s-label"><span class="em">05</span> — Pricing</p>
+      <h2 class="s-h">Simple pricing.<br><em>No surprises.</em></h2>
+      <div class="line-mark"><span></span><span></span></div>
+    </div>
+    <div class="toggle-row anim">
+      <span class="tl active" id="m-lbl">Monthly</span>
+      <div class="tog" id="btog" onclick="toggleB()"><div class="tog-thumb"></div></div>
+      <span class="tl" id="a-lbl">Annual <span class="save-b">Save 20%</span></span>
+    </div>
+  </div>
+  <div class="plans anim">
+    <div class="plan">
+      <div class="plan-badge">&nbsp;</div>
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><span class="plan-cur">€</span><span class="plan-amt" id="ps">12</span><span class="plan-per">/mo</span></div>
+      <div class="plan-rule"></div>
+      <ul class="plan-feats">
+        <li><span class="fd a"></span>10 searches / month</li>
+        <li><span class="fd a"></span>20 leads per search</li>
+        <li><span class="fd a"></span>200 enrichments / month</li>
+        <li><span class="fd a"></span>Website scraping (~40% hit rate)</li>
+        <li><span class="fd a"></span>Excel + CSV export</li>
+        <li><span class="fd"></span>API enrichment tiers — Pro+</li>
+      </ul>
+      <a href="https://lusovex.lemonsqueezy.com/starter" class="plan-cta">Get Starter</a>
+    </div>
+    <div class="plan feat">
+      <div class="plan-badge">— Most popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><span class="plan-cur">€</span><span class="plan-amt" id="pp">24</span><span class="plan-per">/mo</span></div>
+      <div class="plan-rule"></div>
+      <ul class="plan-feats">
+        <li><span class="fd a"></span>50 searches / month</li>
+        <li><span class="fd a"></span>40 leads per search</li>
+        <li><span class="fd a"></span>2,000 enrichments / month</li>
+        <li><span class="fd a"></span>Website + API enrichment (~65% hit rate)</li>
+        <li><span class="fd a"></span>Excel + CSV + JSON export</li>
+        <li><span class="fd a"></span>Lead status + notes tracking</li>
+      </ul>
+      <a href="https://lusovex.lemonsqueezy.com/pro" class="plan-cta">Get Pro</a>
+    </div>
+    <div class="plan">
+      <div class="plan-badge">&nbsp;</div>
+      <div class="plan-name">Agency</div>
+      <div class="plan-price"><span class="plan-cur">€</span><span class="plan-amt" id="pa">49</span><span class="plan-per">/mo</span></div>
+      <div class="plan-rule"></div>
+      <ul class="plan-feats">
+        <li><span class="fd a"></span>200 searches / month</li>
+        <li><span class="fd a"></span>60 leads per search</li>
+        <li><span class="fd a"></span>10,000 enrichments / month</li>
+        <li><span class="fd a"></span>Full 3-tier pipeline (~75% hit rate)</li>
+        <li><span class="fd a"></span>Multi-city batch searches</li>
+        <li><span class="fd a"></span>White-label export + setup call</li>
+      </ul>
+      <a href="https://lusovex.lemonsqueezy.com/agency" class="plan-cta">Get Agency</a>
+    </div>
+  </div>
+  <p style="margin-top:var(--sp-2);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--g600);text-transform:uppercase;">14-day money-back guarantee · Cancel anytime · No credit card to start</p>
+</section>
+
+<section id="faq">
+  <p class="s-label anim"><span class="em">06</span> — FAQ</p>
+  <h2 class="faq-h anim">Frequently asked questions.</h2>
+  <div class="line-mark anim"><span></span><span></span></div>
+  <div class="faq-items anim">
+    <div class="faq-item">
+      <button class="faq-q" onclick="tfaq(this)"><span class="faq-qt">What is Lusovex Suite and what does it do?</span><span class="faq-ic"></span></button>
+      <div class="faq-a"><p class="faq-ai">Lusovex Suite is a B2B lead generation tool that searches Google Maps for local businesses, automatically discovers their email addresses using a 3-tier enrichment pipeline, and exports the results to a formatted Excel sheet in under 2 minutes. It runs locally — your data never leaves your machine.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tfaq(this)"><span class="faq-qt">Does Lusovex Suite require a Google API key?</span><span class="faq-ic"></span></button>
+      <div class="faq-a"><p class="faq-ai">Yes. Lusovex Suite uses a Bring Your Own Key (BYOK) model. You get a Google Places API key from Google Cloud, which includes 1,000 free calls per month — enough to find up to 20,000 leads at zero cost. You pay Google directly only if you exceed the free tier. We never charge per lead or per search on top of your subscription.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tfaq(this)"><span class="faq-qt">How does the email enrichment work?</span><span class="faq-ic"></span></button>
+      <div class="faq-a"><p class="faq-ai">Lusovex Suite uses a 3-tier pipeline: first it scrapes the business website for email addresses, then queries a secondary enrichment API, then a tertiary API. Starter plan uses website scraping only (~40% hit rate). Pro adds the second tier (~65%). Agency uses all three tiers, reaching ~75% email discovery.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tfaq(this)"><span class="faq-qt">What is the difference between Starter, Pro, and Agency plans?</span><span class="faq-ic"></span></button>
+      <div class="faq-a"><p class="faq-ai">Starter (€12/mo) gives 10 searches/month, 20 leads per search, and website scraping enrichment. Pro (€24/mo) raises limits to 50 searches, 40 leads per search, 2,000 enrichments, and adds a second enrichment tier for a higher hit rate. Agency (€49/mo) removes all limits, adds full 3-tier enrichment, white-label export, multi-city batch searches, and a setup call.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tfaq(this)"><span class="faq-qt">What businesses can Lusovex Suite find?</span><span class="faq-ic"></span></button>
+      <div class="faq-a"><p class="faq-ai">Any business category on Google Maps — dentists, restaurants, law firms, construction companies, gyms, hotels, and more. Search by keyword and city, with a configurable radius up to 50km. Each search returns up to 20 businesses with name, address, phone, website, rating, and review count.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tfaq(this)"><span class="faq-qt">Can I export leads to Excel or my CRM?</span><span class="faq-ic"></span></button>
+      <div class="faq-a"><p class="faq-ai">Yes. Lusovex Suite exports to Excel (.xlsx), CSV, and JSON. Excel includes formatted headers, auto-sized columns, and all fields: name, address, phone, email, website, Google Maps link, rating, review count, and lead status. CSV and JSON allow direct import into most CRMs and cold email tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="cta-ghost" aria-hidden="true">Start</div>
+  <p class="cta-label anim">— Ready to prospect?</p>
+  <h2 class="cta-h anim">Stop paying per lead.<br><em>Own</em> <strong>your pipeline.</strong></h2>
+  <div class="cta-actions anim">
+    <a href="#pricing" class="btn-primary">Get access — from €12/mo</a>
+  </div>
+  <p class="cta-note anim">14-day money-back guarantee · No credit card to start · Cancel anytime</p>
+</section>
+
+<footer>
+  <div class="footer-logo"><a href="/">L<span class="v">V</span>X</a></div>
+  <ul class="footer-links">
+    <li><a href="/">Lusovex home</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="/llms.txt">llms.txt</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Lusovex</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>{ e.target.classList.add('vis'); e.target.querySelectorAll('.line-mark').forEach(m=>m.classList.add('vis')); }, i*60);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.anim,.reveal-w').forEach(el=>obs.observe(el));
+
+const lo = new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');lo.unobserve(x.target);}});},{threshold:0.3});
+document.querySelectorAll('.line-mark').forEach(el=>lo.observe(el));
+
+document.querySelectorAll('#hero .reveal-w').forEach((el,i)=>setTimeout(()=>el.classList.add('vis'),200+i*110));
+document.querySelectorAll('#hero .anim,#stats .anim').forEach((el,i)=>setTimeout(()=>el.classList.add('vis'),500+i*80));
+
+const P={m:{s:12,p:24,a:49},y:{s:10,p:19,a:39}};
+let ann=false;
+function toggleB(){
+  ann=!ann;
+  document.getElementById('btog').classList.toggle('on',ann);
+  document.getElementById('m-lbl').classList.toggle('active',!ann);
+  document.getElementById('a-lbl').classList.toggle('active',ann);
+  const p=ann?P.y:P.m;
+  document.getElementById('ps').textContent=p.s;
+  document.getElementById('pp').textContent=p.p;
+  document.getElementById('pa').textContent=p.a;
+}
+function tfaq(btn){
+  const item=btn.closest('.faq-item'),was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+const hg=document.querySelector('.hero-ghost');
+window.addEventListener('scroll',()=>{if(hg&&window.scrollY<window.innerHeight)hg.style.transform=`translateY(calc(-55% + ${window.scrollY*0.25}px))`;},{passive:true});
+</script>
+</body>
+</html>

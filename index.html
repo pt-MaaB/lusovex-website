@@ -1,1866 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lusovex Suite — B2B Prospecting Engine</title>
-  <meta name="description" content="Find any business in any city, get their verified email, export to Excel — in under 2 minutes. No per-credit limits. No monthly subscriptions to Apollo or Hunter." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    /* ─── Reset & Base ────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy:   #1a1a2e;
-      --navy-2: #16213e;
-      --navy-3: #0f3460;
-      --crimson: #e94560;
-      --crimson-dark: #c73652;
-      --white: #f8f9fa;
-      --white-dim: #e2e8f0;
-      --green: #2d6a4f;
-      --green-light: #40916c;
-      --text-muted: #94a3b8;
-      --border: rgba(255,255,255,0.08);
-      --card-bg: rgba(255,255,255,0.04);
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      color: #1a1a2e;
-      background: #f8f9fa;
-      overflow-x: hidden;
-    }
-    h1,h2,h3,h4,h5 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Lusovex — Ventures That Compound | Digital Agency Coimbra Portugal</title>
+<meta name="description" content="Lusovex is a Coimbra-based venture group building AI automation, web, content, and software products. 8 revenue units compounding toward one goal.">
+<link rel="canonical" href="https://lusovex.me/">
+<meta property="og:title" content="Lusovex — Ventures That Compound">
+<meta property="og:description" content="AI automation, web design, SEO, digital products, and B2B software from Coimbra, Portugal.">
+<meta property="og:url" content="https://lusovex.me/">
+<meta property="og:type" content="website">
 
-    /* ─── Utilities ───────────────────────────────────────── */
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(233,69,96,0.15);
-      color: var(--crimson);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 600;
-      padding: 5px 12px; border-radius: 20px;
-      border: 1px solid rgba(233,69,96,0.3);
-      letter-spacing: 0.04em; text-transform: uppercase;
-    }
-    .section-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--crimson); margin-bottom: 12px;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px; border-radius: 8px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 600;
-      cursor: pointer; border: none;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-primary {
-      background: var(--crimson);
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(233,69,96,0.35);
-    }
-    .btn-primary:hover {
-      background: var(--crimson-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(233,69,96,0.45);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid rgba(255,255,255,0.25);
-    }
-    .btn-outline:hover {
-      border-color: rgba(255,255,255,0.6);
-      background: rgba(255,255,255,0.06);
-      transform: translateY(-2px);
-    }
-    .btn-outline-dark {
-      background: transparent;
-      color: var(--navy);
-      border: 1.5px solid rgba(26,26,46,0.25);
-    }
-    .btn-outline-dark:hover {
-      border-color: var(--navy);
-      background: rgba(26,26,46,0.06);
-      transform: translateY(-2px);
-    }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Lusovex",
+  "url": "https://lusovex.me",
+  "logo": "https://lusovex.me/logo.png",
+  "description": "Venture group building AI automation, web solutions, digital products, and B2B software from Coimbra, Portugal.",
+  "foundingDate": "2026",
+  "address": { "@type": "PostalAddress", "addressLocality": "Coimbra", "addressCountry": "PT" },
+  "sameAs": [],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Lusovex Services and Products",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Automation", "url": "https://lusovex.me/services/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Design & SEO", "url": "https://lusovex.me/services/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Lusovex Suite", "url": "https://lusovex.me/suite/" } }
+    ]
+  }
+}
+</script>
 
-    /* ─── Scroll Animations ───────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Lusovex?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lusovex is a venture group based in Coimbra, Portugal, operating 8 revenue units simultaneously: AI automation, web design, social media, content, freelance services, algorithmic trading, YouTube channels, and digital products. The group compounds knowledge and revenue across all units." }
+    },
+    {
+      "@type": "Question",
+      "name": "What services does Lusovex offer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lusovex offers AI automation and chatbot development, professional website design with SEO, social media management, SEO content writing, B2B lead generation software (Lusovex Suite), and digital product sales. All services operate from Coimbra, Portugal." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Lusovex based?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lusovex is headquartered in Coimbra, Portugal, and serves clients across Portugal and internationally through digital channels and freelance platforms." }
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-    .reveal-delay-5 { transition-delay: 0.5s; }
+  ]
+}
+</script>
 
-    /* ─── Nav ─────────────────────────────────────────────── */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 18px 0;
-      transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
-    }
-    #nav.scrolled {
-      background: rgba(26,26,46,0.97);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 2px 30px rgba(0,0,0,0.3);
-      padding: 12px 0;
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px; font-weight: 700;
-      color: var(--white);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .nav-logo span { color: var(--crimson); }
-    .nav-logo-icon {
-      width: 32px; height: 32px;
-      background: var(--crimson);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .nav-links {
-      display: flex; align-items: center; gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      color: rgba(255,255,255,0.7);
-      font-size: 15px; font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .nav-cta {
-      display: flex; align-items: center; gap: 12px;
-    }
-    .nav-cta .btn { padding: 10px 22px; font-size: 14px; }
-    .nav-toggle {
-      display: none;
-      flex-direction: column; gap: 5px;
-      cursor: pointer; padding: 4px;
-    }
-    .nav-toggle span {
-      display: block; width: 24px; height: 2px;
-      background: var(--white); border-radius: 2px;
-      transition: all 0.3s;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    /* ─── Hero ────────────────────────────────────────────── */
-    #hero {
-      background: var(--navy);
-      min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 120px 0 80px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg-glow {
-      position: absolute;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%);
-      top: -100px; right: -100px;
-      pointer-events: none;
-    }
-    .hero-bg-glow-2 {
-      position: absolute;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(15,52,96,0.6) 0%, transparent 70%);
-      bottom: 0; left: -50px;
-      pointer-events: none;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px; align-items: center;
-      position: relative; z-index: 2;
-    }
-    .hero-badge { margin-bottom: 20px; }
-    .hero-h1 {
-      font-size: clamp(38px, 5vw, 58px);
-      color: var(--white);
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-    .hero-h1 em {
-      font-style: normal;
-      color: var(--crimson);
-      position: relative;
-    }
-    .hero-sub {
-      font-size: 18px;
-      color: rgba(255,255,255,0.65);
-      max-width: 480px;
-      margin-bottom: 36px;
-      line-height: 1.7;
-    }
-    .hero-actions {
-      display: flex; gap: 14px; flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-    .hero-stats {
-      display: flex; gap: 32px; flex-wrap: wrap;
-    }
-    .stat-item { text-align: left; }
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 30px; font-weight: 700;
-      color: var(--white);
-      display: flex; align-items: baseline; gap: 3px;
-    }
-    .stat-num span.unit {
-      font-size: 18px; color: var(--crimson);
-    }
-    .stat-label {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-      margin-top: 2px;
-    }
-    /* Hero dashboard mockup */
-    .hero-visual {
-      position: relative;
-    }
-    .dashboard-mockup {
-      background: #0f1b35;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.1);
-      overflow: hidden;
-      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
-    }
-    .mockup-bar {
-      background: #0a1628;
-      padding: 12px 16px;
-      display: flex; align-items: center; gap: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .mockup-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-    }
-    .mockup-dot:nth-child(1) { background: #ff5f57; }
-    .mockup-dot:nth-child(2) { background: #febc2e; }
-    .mockup-dot:nth-child(3) { background: #28c840; }
-    .mockup-title-bar {
-      flex: 1;
-      background: rgba(255,255,255,0.05);
-      border-radius: 4px;
-      height: 22px;
-      margin: 0 12px;
-      display: flex; align-items: center;
-      padding: 0 10px;
-    }
-    .mockup-title-bar span {
-      font-size: 11px; color: rgba(255,255,255,0.3);
-      font-family: 'Inter', monospace;
-    }
-    .mockup-body { padding: 20px; }
-    .mockup-search {
-      display: flex; gap: 8px; margin-bottom: 18px;
-    }
-    .mockup-input {
-      flex: 1;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 6px;
-      height: 36px;
-      display: flex; align-items: center;
-      padding: 0 12px;
-    }
-    .mockup-input span {
-      font-size: 12px; color: rgba(255,255,255,0.3);
-      font-family: 'Inter', sans-serif;
-    }
-    .mockup-btn {
-      background: var(--crimson);
-      border-radius: 6px;
-      height: 36px;
-      width: 80px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .mockup-btn span {
-      font-size: 12px; color: #fff; font-weight: 600;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    .mockup-table-head {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 80px;
-      gap: 8px;
-      padding: 8px 10px;
-      background: rgba(255,255,255,0.03);
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-    .mockup-table-head span {
-      font-size: 10px; font-weight: 600;
-      color: rgba(255,255,255,0.35);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    .mockup-row {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 80px;
-      gap: 8px;
-      padding: 10px 10px;
-      border-radius: 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      align-items: center;
-    }
-    .mockup-row:last-child { border-bottom: none; }
-    .mockup-row:nth-child(odd) { background: rgba(255,255,255,0.02); }
-    .mockup-row span {
-      font-size: 11px; color: rgba(255,255,255,0.7);
-      font-family: 'Inter', sans-serif;
-    }
-    .mockup-row span.email { color: #60d4a0; }
-    .pill {
-      display: inline-block;
-      padding: 2px 8px; border-radius: 20px;
-      font-size: 10px; font-weight: 600;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    .pill-green { background: rgba(45,106,79,0.3); color: #60d4a0; }
-    .pill-blue { background: rgba(96,165,250,0.15); color: #60a5fa; }
-    .pill-yellow { background: rgba(251,191,36,0.15); color: #fbbf24; }
-    .mockup-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .mockup-footer span {
-      font-size: 11px; color: rgba(255,255,255,0.4);
-      font-family: 'Inter', sans-serif;
-    }
-    .mockup-export {
-      background: rgba(45,106,79,0.25);
-      border: 1px solid rgba(45,106,79,0.4);
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 11px; font-weight: 600;
-      color: #60d4a0;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    /* floating badge on mockup */
-    .hero-float-badge {
-      position: absolute;
-      background: var(--green);
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
-      display: flex; align-items: center; gap: 8px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-      animation: float 3s ease-in-out infinite;
-    }
-    .hero-float-badge-1 { bottom: -20px; left: -30px; }
-    .hero-float-badge-2 { top: -20px; right: -20px; }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+<style>
+:root {
+  --navy:    #1a1a2e;
+  --navy-d:  #12121f;
+  --crimson: #e94560;
+  --white:   #f8f9fa;
+  --g100:    #e9ecef;
+  --g600:    #6c757d;
+  --g900:    #212529;
+  --border:  rgba(26,26,46,0.1);
+  --ghost:   rgba(26,26,46,0.04);
+  --sp-1:8px; --sp-2:16px; --sp-3:24px;
+  --sp-4:40px; --sp-5:64px; --sp-6:96px; --sp-7:140px;
+  --sans: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--white); color: var(--g900); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
 
-    /* ─── Logos / Trust bar ───────────────────────────────── */
-    #trust {
-      background: var(--navy-2);
-      padding: 24px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .trust-inner {
-      display: flex; align-items: center; justify-content: center; gap: 48px;
-      flex-wrap: wrap;
-    }
-    .trust-label {
-      font-size: 13px; color: rgba(255,255,255,0.3);
-      font-weight: 500; white-space: nowrap;
-    }
-    .trust-logos {
-      display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
-    }
-    .trust-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 600;
-      color: rgba(255,255,255,0.25);
-      letter-spacing: 0.05em;
-    }
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  padding: var(--sp-2) 6vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(248,249,250,0.94); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--sans); font-size: 20px; font-weight: 700;
+  letter-spacing: -0.02em; color: var(--navy);
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-logo .v { color: var(--crimson); }
+.nav-links { display: flex; align-items: center; gap: var(--sp-4); list-style: none; }
+.nav-links a {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.13em; color: var(--g600); position: relative;
+}
+.nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px; background:var(--navy); transition:width 0.3s ease; }
+.nav-links a:hover { color:var(--navy); }
+.nav-links a:hover::after { width:100%; }
+.nav-cta {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em;
+  background: var(--navy); color: var(--white); padding: 9px 18px;
+  transition: background 0.2s ease;
+}
+.nav-cta:hover { background: var(--crimson); }
 
-    /* ─── Problem ─────────────────────────────────────────── */
-    #problem {
-      background: var(--white);
-      padding: 100px 0;
-    }
-    .problem-header {
-      text-align: center; max-width: 680px; margin: 0 auto 60px;
-    }
-    .problem-header h2 {
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-    .problem-header p {
-      font-size: 18px; color: #64748b; line-height: 1.7;
-    }
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .problem-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 32px 28px;
-      position: relative;
-      transition: box-shadow 0.3s;
-    }
-    .problem-card:hover {
-      box-shadow: 0 8px 40px rgba(26,26,46,0.1);
-    }
-    .problem-icon {
-      width: 48px; height: 48px;
-      background: rgba(233,69,96,0.08);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px;
-      font-size: 22px;
-    }
-    .problem-card h3 {
-      font-size: 20px; color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .problem-card p {
-      font-size: 15px; color: #64748b; line-height: 1.6;
-    }
-    .problem-cost {
-      display: inline-block;
-      margin-top: 14px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 700;
-      color: var(--crimson);
-      background: rgba(233,69,96,0.08);
-      padding: 4px 10px; border-radius: 6px;
-    }
+/* HERO */
+#hero {
+  min-height: 100vh; background: var(--navy);
+  padding: 0 6vw var(--sp-7);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  position: relative; overflow: hidden;
+}
+.hero-ghost {
+  position: absolute; top:50%; left:-2vw; transform: translateY(-55%);
+  font-family: var(--sans); font-size: clamp(100px,19vw,260px); font-weight: 700;
+  color: rgba(248,249,250,0.025); white-space: nowrap; pointer-events:none; user-select:none;
+  line-height:1; letter-spacing:-0.04em;
+}
+.hero-label {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.16em; color: var(--crimson); margin-bottom: var(--sp-3);
+}
+h1.hero-h {
+  font-family: var(--sans);
+  font-size: clamp(44px, 7vw, 100px);
+  font-weight: 300; line-height: 1.0; letter-spacing: -0.03em;
+  color: var(--white); max-width: 880px;
+}
+h1.hero-h strong { font-weight: 700; }
+h1.hero-h em { font-style: normal; color: var(--crimson); }
+.hero-sub {
+  margin-top: var(--sp-3); font-size: 18px; line-height: 1.65;
+  color: rgba(248,249,250,0.5); max-width: 520px;
+}
+.hero-actions { margin-top: var(--sp-5); display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; }
+.btn-primary {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em;
+  background: var(--crimson); color: #fff; padding: 13px 26px; transition: opacity 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-outline {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em;
+  color: rgba(248,249,250,0.5); border-bottom: 1px solid rgba(248,249,250,0.2); padding-bottom:2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-outline:hover { color: var(--white); border-color: var(--white); }
 
-    /* ─── How It Works / Product Demo ────────────────────── */
-    #demo {
-      background: var(--navy);
-      padding: 100px 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .demo-bg {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 70% 50%, rgba(15,52,96,0.6) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .demo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px; align-items: center;
-      position: relative; z-index: 2;
-    }
-    .demo-header { margin-bottom: 40px; }
-    .demo-header h2 {
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--white);
-      margin-bottom: 14px;
-    }
-    .demo-header p {
-      font-size: 17px; color: rgba(255,255,255,0.55); line-height: 1.7;
-    }
-    .steps { display: flex; flex-direction: column; gap: 0; }
-    .step {
-      display: flex; gap: 20px;
-      padding: 24px 0;
-      position: relative;
-    }
-    .step:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      left: 19px; top: 62px;
-      width: 2px; height: calc(100% - 38px);
-      background: linear-gradient(to bottom, rgba(233,69,96,0.4), rgba(233,69,96,0.1));
-    }
-    .step-num {
-      flex-shrink: 0;
-      width: 40px; height: 40px;
-      background: var(--crimson);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700; color: #fff;
-      position: relative; z-index: 1;
-    }
-    .step-content h3 {
-      font-size: 20px; color: var(--white); margin-bottom: 6px;
-    }
-    .step-content p {
-      font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.6;
-    }
-    /* Large demo panel */
-    .demo-panel {
-      background: #0a1628;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.08);
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-    }
-    .demo-panel-header {
-      padding: 14px 20px;
-      background: rgba(0,0,0,0.3);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      display: flex; align-items: center; gap: 8px;
-    }
-    .demo-panel-header span {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 600;
-      color: rgba(255,255,255,0.5);
-      margin-left: 8px;
-    }
-    .demo-panel-body { padding: 24px; }
-    /* Tabs */
-    .demo-tabs {
-      display: flex; gap: 4px; margin-bottom: 20px;
-    }
-    .demo-tab {
-      padding: 7px 14px; border-radius: 6px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px; font-weight: 600;
-      color: rgba(255,255,255,0.35);
-      cursor: pointer;
-    }
-    .demo-tab.active {
-      background: var(--crimson);
-      color: #fff;
-    }
-    /* Search section */
-    .demo-section-title {
-      font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.3);
-      margin-bottom: 10px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    .demo-row { display: flex; gap: 8px; margin-bottom: 16px; }
-    .demo-field {
-      flex: 1;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 7px;
-      height: 38px;
-      display: flex; align-items: center; padding: 0 12px; gap: 8px;
-    }
-    .demo-field-icon { font-size: 14px; opacity: 0.5; }
-    .demo-field span {
-      font-size: 12px; color: rgba(255,255,255,0.4);
-      font-family: 'Inter', sans-serif;
-    }
-    .demo-run-btn {
-      background: var(--crimson);
-      border-radius: 7px;
-      height: 38px; padding: 0 20px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700;
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      gap: 6px;
-    }
-    /* Progress bar */
-    .demo-progress {
-      background: rgba(255,255,255,0.05);
-      border-radius: 4px; height: 4px; margin-bottom: 16px;
-      overflow: hidden;
-    }
-    .demo-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--crimson), #ff8c69);
-      border-radius: 4px;
-      width: 75%;
-      animation: shimmer 2s ease-in-out infinite;
-    }
-    @keyframes shimmer {
-      0% { opacity: 0.6; }
-      50% { opacity: 1; }
-      100% { opacity: 0.6; }
-    }
-    .demo-progress-label {
-      font-size: 11px; color: rgba(255,255,255,0.3);
-      margin-bottom: 12px;
-      font-family: 'Inter', sans-serif;
-    }
-    /* mini table */
-    .demo-mini-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 0.7fr 60px;
-      gap: 6px;
-      padding: 7px 8px;
-      border-radius: 5px;
-      align-items: center;
-    }
-    .demo-mini-row.head {
-      background: rgba(255,255,255,0.03);
-      margin-bottom: 4px;
-    }
-    .demo-mini-row.head span {
-      font-size: 9px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.07em;
-      color: rgba(255,255,255,0.25);
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    .demo-mini-row span {
-      font-size: 11px; color: rgba(255,255,255,0.65);
-      font-family: 'Inter', sans-serif;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .demo-mini-row span.found { color: #60d4a0; }
-    .demo-mini-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+/* STATS */
+#stats {
+  background: var(--navy-d); padding: var(--sp-4) 6vw var(--sp-5);
+  display: grid; grid-template-columns: repeat(4,1fr); gap:var(--sp-4);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.stat-item { position:relative; }
+.stat-item + .stat-item::before {
+  content:''; position:absolute; left:calc(-1*var(--sp-4)/2 - 0.5px); top:0; bottom:0;
+  width:1px; background:rgba(255,255,255,0.06);
+}
+.stat-n { font-family:var(--sans); font-size:clamp(32px,4vw,56px); font-weight:300; color:var(--white); line-height:1; letter-spacing:-0.02em; }
+.stat-n sup { font-size:0.4em; vertical-align:super; color:var(--crimson); font-family:var(--mono); letter-spacing:0.1em; }
+.stat-l { margin-top:var(--sp-1); font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.13em; color:rgba(248,249,250,0.28); }
 
-    /* ─── Features ────────────────────────────────────────── */
-    #features {
-      background: var(--white);
-      padding: 100px 0;
-    }
-    .features-header {
-      text-align: center; max-width: 600px; margin: 0 auto 60px;
-    }
-    .features-header h2 {
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--navy); margin-bottom: 14px;
-    }
-    .features-header p {
-      font-size: 17px; color: #64748b;
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .feature-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 30px 26px;
-      transition: all 0.3s ease;
-    }
-    .feature-card:hover {
-      border-color: rgba(233,69,96,0.3);
-      box-shadow: 0 8px 40px rgba(233,69,96,0.08);
-      transform: translateY(-4px);
-    }
-    .feature-icon {
-      width: 52px; height: 52px;
-      background: var(--navy);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      margin-bottom: 20px;
-    }
-    .feature-card h3 {
-      font-size: 19px; color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .feature-card p {
-      font-size: 14px; color: #64748b; line-height: 1.6;
-    }
-    .feature-tag {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 12px; font-weight: 600;
-      color: var(--green-light);
-      background: rgba(45,106,79,0.08);
-      padding: 3px 9px; border-radius: 5px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
+/* SECTIONS */
+section { padding: var(--sp-7) 6vw; position:relative; }
+.s-label { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.15em; color:var(--g600); margin-bottom:var(--sp-3); }
+.s-label .em { color:var(--crimson); }
+.line-mark { display:flex; flex-direction:column; gap:5px; margin-top:var(--sp-3); margin-bottom:var(--sp-4); }
+.line-mark span { display:block; height:1px; background:currentColor; width:0; transition:width 0.5s ease-in-out; }
+.line-mark.vis span:nth-child(1) { width:36px; }
+.line-mark.vis span:nth-child(2) { width:24px; transition-delay:0.1s; }
+.s-h { font-family:var(--sans); font-size:clamp(30px,4vw,50px); font-weight:400; line-height:1.1; letter-spacing:-0.02em; }
+.s-h em { font-style:normal; color:var(--crimson); }
+.s-h strong { font-weight:700; }
 
-    /* ─── Pricing ─────────────────────────────────────────── */
-    #pricing {
-      background: #f1f5f9;
-      padding: 100px 0;
-    }
-    .pricing-header {
-      text-align: center; max-width: 580px; margin: 0 auto 16px;
-    }
-    .pricing-header h2 {
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--navy); margin-bottom: 14px;
-    }
-    .pricing-header p {
-      font-size: 17px; color: #64748b;
-    }
-    /* Toggle */
-    .billing-toggle {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; margin-bottom: 50px;
-    }
-    .toggle-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px; font-weight: 600;
-      color: #64748b;
-    }
-    .toggle-label.active { color: var(--navy); }
-    .toggle-switch {
-      width: 44px; height: 24px;
-      background: var(--crimson);
-      border-radius: 12px;
-      position: relative;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    .toggle-knob {
-      width: 18px; height: 18px;
-      background: #fff;
-      border-radius: 50%;
-      position: absolute;
-      top: 3px; left: 3px;
-      transition: transform 0.3s;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    }
-    .toggle-switch.annual .toggle-knob { transform: translateX(20px); }
-    .save-badge {
-      background: var(--green);
-      color: #fff;
-      font-size: 12px; font-weight: 700;
-      padding: 3px 10px; border-radius: 20px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    /* Plans */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px; align-items: start;
-    }
-    .plan-card {
-      background: #fff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 36px 30px;
-      position: relative;
-      transition: box-shadow 0.3s;
-    }
-    .plan-card:hover {
-      box-shadow: 0 12px 50px rgba(26,26,46,0.1);
-    }
-    .plan-card.highlighted {
-      background: var(--navy);
-      border-color: var(--crimson);
-      box-shadow: 0 20px 60px rgba(26,26,46,0.25);
-    }
-    .plan-popular {
-      position: absolute;
-      top: -13px; left: 50%; transform: translateX(-50%);
-      background: var(--crimson);
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px; font-weight: 700;
-      padding: 4px 16px; border-radius: 20px;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    .plan-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px; font-weight: 600;
-      color: #64748b; margin-bottom: 8px;
-    }
-    .plan-card.highlighted .plan-name { color: rgba(255,255,255,0.55); }
-    .plan-price {
-      display: flex; align-items: baseline; gap: 4px;
-      margin-bottom: 6px;
-    }
-    .plan-currency {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px; font-weight: 700;
-      color: var(--navy);
-    }
-    .plan-card.highlighted .plan-currency { color: var(--white); }
-    .plan-amount {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 52px; font-weight: 700;
-      color: var(--navy);
-      line-height: 1;
-    }
-    .plan-card.highlighted .plan-amount { color: var(--white); }
-    .plan-period {
-      font-size: 14px; color: #94a3b8; font-weight: 500;
-    }
-    .plan-card.highlighted .plan-period { color: rgba(255,255,255,0.4); }
-    .plan-desc {
-      font-size: 14px; color: #64748b; margin-bottom: 24px;
-      line-height: 1.5;
-    }
-    .plan-card.highlighted .plan-desc { color: rgba(255,255,255,0.45); }
-    .plan-divider {
-      border: none; border-top: 1px solid #e2e8f0;
-      margin: 20px 0;
-    }
-    .plan-card.highlighted .plan-divider { border-color: rgba(255,255,255,0.1); }
-    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .plan-features li {
-      display: flex; align-items: flex-start; gap: 10px;
-      font-size: 14px; color: #374151; line-height: 1.5;
-    }
-    .plan-card.highlighted .plan-features li { color: rgba(255,255,255,0.75); }
-    .check-icon { color: var(--green-light); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-    .plan-card.highlighted .check-icon { color: #60d4a0; }
-    .plan-cta {
-      display: block; width: 100%;
-      margin-top: 28px;
-      text-align: center;
-      padding: 14px;
-      border-radius: 10px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .plan-cta-outline {
-      background: transparent;
-      color: var(--navy);
-      border: 1.5px solid #cbd5e1;
-    }
-    .plan-cta-outline:hover {
-      border-color: var(--navy);
-      background: rgba(26,26,46,0.04);
-    }
-    .plan-cta-solid {
-      background: var(--crimson);
-      color: #fff;
-      border: none;
-      box-shadow: 0 4px 20px rgba(233,69,96,0.35);
-    }
-    .plan-cta-solid:hover {
-      background: var(--crimson-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(233,69,96,0.45);
-    }
-    .pricing-note {
-      text-align: center; margin-top: 32px;
-      font-size: 14px; color: #94a3b8;
-    }
-    .pricing-note strong { color: #64748b; }
+/* UNITS GRID */
+#units { background: var(--white); }
+.units-intro { max-width:620px; margin-bottom:var(--sp-6); }
+.units-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.unit-card { background:var(--white); padding:var(--sp-4); position:relative; transition:background 0.2s; }
+.unit-card:hover { background:#f0f2f5; }
+.unit-card a::after { content:''; position:absolute; inset:0; }
+.unit-n { font-family:var(--mono); font-size:10px; letter-spacing:0.14em; color:var(--crimson); margin-bottom:var(--sp-2); }
+.unit-name { font-family:var(--sans); font-size:20px; font-weight:600; letter-spacing:-0.01em; margin-bottom:var(--sp-1); }
+.unit-desc { font-size:14px; line-height:1.6; color:var(--g600); margin-bottom:var(--sp-3); }
+.unit-tag { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.12em; color:var(--navy); border:1px solid var(--border); padding:3px 8px; display:inline-block; }
+.unit-card.featured { background:var(--navy); }
+.unit-card.featured .unit-name { color:var(--white); }
+.unit-card.featured .unit-desc { color:rgba(248,249,250,0.5); }
+.unit-card.featured .unit-tag { color:var(--crimson); border-color:rgba(233,69,96,0.3); }
+.unit-card.featured:hover { background:#1f1f3a; }
+.unit-card.featured .unit-n { color:var(--crimson); }
 
-    /* ─── Social Proof ────────────────────────────────────── */
-    #proof {
-      background: var(--navy);
-      padding: 100px 0;
-    }
-    .proof-header {
-      text-align: center; max-width: 580px; margin: 0 auto 60px;
-    }
-    .proof-header h2 {
-      font-size: clamp(26px, 4vw, 42px);
-      color: var(--white); margin-bottom: 14px;
-    }
-    .proof-header p {
-      font-size: 17px; color: rgba(255,255,255,0.5);
-    }
-    .proof-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px; margin-bottom: 60px;
-    }
-    .proof-stat {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
-      text-align: center;
-    }
-    .proof-stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 48px; font-weight: 700;
-      color: var(--white); margin-bottom: 6px;
-      display: block;
-    }
-    .proof-stat-num em { font-style: normal; color: var(--crimson); }
-    .proof-stat-label {
-      font-size: 15px; color: rgba(255,255,255,0.45);
-    }
-    /* Testimonials */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .testimonial {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 28px 24px;
-    }
-    .testimonial-stars {
-      color: #fbbf24; font-size: 14px;
-      margin-bottom: 16px; letter-spacing: 2px;
-    }
-    .testimonial-text {
-      font-size: 15px; color: rgba(255,255,255,0.7);
-      line-height: 1.7; margin-bottom: 20px;
-      font-style: italic;
-    }
-    .testimonial-author {
-      display: flex; align-items: center; gap: 12px;
-    }
-    .author-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px; font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .author-info strong {
-      display: block;
-      font-size: 14px; color: var(--white);
-      font-family: 'Space Grotesk', sans-serif; font-weight: 600;
-    }
-    .author-info span {
-      font-size: 13px; color: rgba(255,255,255,0.35);
-    }
+/* FEATURED PRODUCT */
+#featured { background:#f0f2f5; }
+.featured-wrap { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6); align-items:center; }
+.featured-screen {
+  background:var(--navy); border:1px solid rgba(255,255,255,0.06);
+  padding:var(--sp-4); font-family:var(--mono); font-size:12px; color:rgba(248,249,250,0.75);
+}
+.screen-bar { display:flex; gap:6px; margin-bottom:var(--sp-3); align-items:center; }
+.dot { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.1); }
+.dot.r{background:#ff5f56;} .dot.y{background:#ffbd2e;} .dot.g{background:#27c93f;}
+.screen-url { margin-left:var(--sp-1); font-size:10px; color:rgba(248,249,250,0.2); letter-spacing:0.04em; }
+.screen-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.04); font-size:11px; }
+.screen-row:last-child { border:none; }
+.screen-name { color:rgba(248,249,250,0.7); }
+.tag-g { color:#4ade80; font-size:10px; }
+.tag-y { color:#fbbf24; font-size:10px; }
+.screen-foot { margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; font-size:10px; color:rgba(248,249,250,0.25); }
+.screen-btn { background:var(--crimson); color:#fff; padding:5px 12px; font-family:var(--mono); font-size:10px; border:none; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; }
+.featured-content .s-label { color:var(--g600); }
+.featured-cta { margin-top:var(--sp-4); display:flex; gap:var(--sp-3); align-items:center; flex-wrap:wrap; }
+.btn-nav {
+  font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.13em;
+  color:var(--navy); border-bottom:1px solid var(--navy); padding-bottom:2px;
+  transition:color 0.2s, border-color 0.2s;
+}
+.btn-nav:hover { color:var(--crimson); border-color:var(--crimson); }
 
-    /* ─── FAQ ─────────────────────────────────────────────── */
-    #faq {
-      background: var(--white);
-      padding: 100px 0;
-    }
-    .faq-header {
-      text-align: center; max-width: 560px; margin: 0 auto 56px;
-    }
-    .faq-header h2 {
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--navy); margin-bottom: 14px;
-    }
-    .faq-header p { font-size: 17px; color: #64748b; }
-    .faq-list {
-      max-width: 760px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .faq-item {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .faq-question {
-      width: 100%; padding: 20px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer;
-      background: none; border: none;
-      text-align: left;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 17px; font-weight: 600;
-      color: var(--navy);
-      gap: 16px;
-      transition: color 0.2s;
-    }
-    .faq-question:hover { color: var(--crimson); }
-    .faq-icon {
-      width: 28px; height: 28px;
-      background: #f1f5f9;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      font-size: 16px; font-weight: 700;
-      color: #64748b;
-      transition: all 0.3s;
-    }
-    .faq-item.open .faq-icon {
-      background: var(--crimson);
-      color: #fff;
-      transform: rotate(45deg);
-    }
-    .faq-answer {
-      max-height: 0; overflow: hidden;
-      transition: max-height 0.4s ease, padding 0.3s;
-      padding: 0 24px;
-    }
-    .faq-item.open .faq-answer {
-      max-height: 300px;
-      padding: 0 24px 20px;
-    }
-    .faq-answer p {
-      font-size: 15px; color: #64748b; line-height: 1.7;
-    }
+/* ABOUT */
+#about { background:var(--navy); color:var(--white); overflow:hidden; }
+#about .s-label { color:rgba(248,249,250,0.3); }
+#about .s-h { color:var(--white); }
+#about .line-mark { color:var(--white); }
+.about-ghost {
+  position:absolute; top:50%; right:-3vw; transform:translateY(-50%);
+  font-family:var(--sans); font-size:clamp(80px,16vw,200px); font-weight:700;
+  color:rgba(248,249,250,0.025); pointer-events:none; user-select:none; letter-spacing:-0.04em;
+}
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6); align-items:start; margin-top:var(--sp-5); }
+.about-text { font-size:16px; line-height:1.8; color:rgba(248,249,250,0.55); }
+.about-text p + p { margin-top:var(--sp-3); }
+.about-values { }
+.value-item { padding:var(--sp-3) 0; border-bottom:1px solid rgba(255,255,255,0.07); display:grid; grid-template-columns:28px 1fr; gap:var(--sp-2); align-items:start; }
+.value-item:first-child { border-top:1px solid rgba(255,255,255,0.07); }
+.value-n { font-family:var(--mono); font-size:10px; color:rgba(248,249,250,0.2); padding-top:3px; }
+.value-body strong { display:block; font-family:var(--sans); font-size:17px; font-weight:500; color:var(--white); margin-bottom:4px; }
+.value-body p { font-size:14px; line-height:1.6; color:rgba(248,249,250,0.4); }
 
-    /* ─── CTA Footer ──────────────────────────────────────── */
-    #cta {
-      background: var(--navy);
-      padding: 100px 0;
-      position: relative; overflow: hidden;
-    }
-    .cta-glow {
-      position: absolute;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(233,69,96,0.2) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .cta-inner {
-      text-align: center;
-      position: relative; z-index: 2;
-    }
-    .cta-inner h2 {
-      font-size: clamp(32px, 5vw, 56px);
-      color: var(--white);
-      margin-bottom: 18px;
-    }
-    .cta-inner p {
-      font-size: 18px; color: rgba(255,255,255,0.55);
-      max-width: 520px; margin: 0 auto 36px;
-      line-height: 1.7;
-    }
-    .cta-actions {
-      display: flex; gap: 14px;
-      justify-content: center; flex-wrap: wrap;
-    }
-    .cta-guarantee {
-      margin-top: 24px;
-      font-size: 14px; color: rgba(255,255,255,0.35);
-    }
-    .cta-guarantee strong { color: rgba(255,255,255,0.6); }
+/* CTA */
+#cta { background:var(--white); text-align:center; position:relative; overflow:hidden; }
+.cta-ghost {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:var(--sans); font-size:clamp(60px,16vw,220px); font-weight:700;
+  color:var(--ghost); white-space:nowrap; pointer-events:none; letter-spacing:-0.04em;
+}
+.cta-h { font-family:var(--sans); font-size:clamp(34px,5vw,72px); font-weight:300; line-height:1.05; letter-spacing:-0.025em; max-width:700px; margin:0 auto var(--sp-4); }
+.cta-h strong { font-weight:700; }
+.cta-h em { font-style:normal; color:var(--crimson); }
+.cta-actions { display:flex; justify-content:center; gap:var(--sp-3); flex-wrap:wrap; }
+.btn-cta-dark { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.13em; background:var(--navy); color:var(--white); padding:13px 26px; transition:background 0.2s; display:inline-block; }
+.btn-cta-dark:hover { background:var(--crimson); }
+.cta-note { margin-top:var(--sp-3); font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--g600); }
 
-    /* ─── Site Footer ─────────────────────────────────────── */
-    #footer {
-      background: #0a1628;
-      padding: 48px 0 32px;
-      border-top: 1px solid var(--border);
-    }
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    .footer-brand p {
-      font-size: 14px; color: rgba(255,255,255,0.35);
-      margin-top: 12px; line-height: 1.6; max-width: 260px;
-    }
-    .footer-col h4 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px; font-weight: 600;
-      color: rgba(255,255,255,0.5);
-      text-transform: uppercase; letter-spacing: 0.07em;
-      margin-bottom: 14px;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .footer-col ul li a {
-      font-size: 14px; color: rgba(255,255,255,0.4);
-      transition: color 0.2s;
-    }
-    .footer-col ul li a:hover { color: rgba(255,255,255,0.8); }
-    .footer-bottom {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px;
-    }
-    .footer-bottom span {
-      font-size: 13px; color: rgba(255,255,255,0.25);
-    }
-    .footer-tagline {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 600;
-      color: rgba(255,255,255,0.2);
-      letter-spacing: 0.06em;
-    }
+/* FOOTER */
+footer { background:var(--navy); padding:var(--sp-5) 6vw; }
+.footer-top { display:grid; grid-template-columns:1fr 2fr; gap:var(--sp-6); padding-bottom:var(--sp-4); border-bottom:1px solid rgba(255,255,255,0.07); }
+.footer-brand { }
+.footer-logo { font-family:var(--sans); font-size:20px; font-weight:700; letter-spacing:-0.02em; color:var(--white); margin-bottom:var(--sp-2); }
+.footer-logo .v { color:var(--crimson); }
+.footer-tagline { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.13em; color:rgba(248,249,250,0.25); }
+.footer-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4); }
+.footer-nav-group h4 { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(248,249,250,0.3); margin-bottom:var(--sp-2); }
+.footer-nav-group ul { list-style:none; }
+.footer-nav-group li + li { margin-top:var(--sp-1); }
+.footer-nav-group a { font-size:13px; color:rgba(248,249,250,0.45); transition:color 0.2s; }
+.footer-nav-group a:hover { color:var(--white); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:var(--sp-4); }
+.footer-copy { font-family:var(--mono); font-size:10px; letter-spacing:0.1em; color:rgba(248,249,250,0.2); }
+.footer-links { display:flex; gap:var(--sp-3); list-style:none; }
+.footer-links a { font-family:var(--mono); font-size:10px; letter-spacing:0.1em; color:rgba(248,249,250,0.2); text-transform:uppercase; transition:color 0.2s; }
+.footer-links a:hover { color:var(--white); }
 
-    /* ─── Responsive ──────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 60px; }
-      .hero-visual { display: none; }
-      .demo-grid { grid-template-columns: 1fr; }
-      .problem-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-      .proof-stats { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      .nav-links, .nav-cta { display: none; }
-      .nav-toggle { display: flex; }
-      .hero-stats { gap: 24px; }
-      .features-grid { grid-template-columns: 1fr; }
-      .problem-grid { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-      .hero-h1 { font-size: 36px; }
-      .billing-toggle { flex-wrap: wrap; }
-    }
+/* ANIMATIONS */
+.anim { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease-in-out, transform 0.7s ease-in-out; }
+.anim.vis { opacity:1; transform:translateY(0); }
+.reveal-w { overflow:hidden; display:block; }
+.reveal-t { display:block; transform:translateY(110%); transition:transform 0.75s cubic-bezier(0.16,1,0.3,1); }
+.reveal-w.vis .reveal-t { transform:translateY(0); }
 
-    /* ─── Mobile Menu ─────────────────────────────────────── */
-    #mobile-menu {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: var(--navy);
-      z-index: 200;
-      flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 28px;
-    }
-    #mobile-menu.open { display: flex; }
-    #mobile-menu a, #mobile-menu button {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px; font-weight: 700;
-      color: var(--white);
-      background: none; border: none; cursor: pointer;
-    }
-    #mobile-close {
-      position: absolute; top: 24px; right: 24px;
-      font-size: 28px; opacity: 0.5; cursor: pointer;
-      color: var(--white); background: none; border: none;
-    }
-  </style>
+/* MOBILE */
+.sticky-m { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--crimson); padding:13px 20px; z-index:200; text-align:center; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.13em; color:#fff; }
+
+@media(max-width:960px){
+  .units-grid { grid-template-columns:1fr 1fr; }
+  .featured-wrap { grid-template-columns:1fr; }
+  .about-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr; }
+  .footer-nav { grid-template-columns:1fr 1fr; }
+  .nav-links { display:none; }
+  .sticky-m { display:block; }
+  #stats { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:600px){
+  .units-grid { grid-template-columns:1fr; }
+  section { padding: var(--sp-6) var(--sp-3); }
+  nav { padding: var(--sp-2) var(--sp-3); }
+  h1.hero-h { font-size: clamp(38px,11vw,70px); }
+  .hero-actions { flex-direction:column; align-items:flex-start; }
+  #stats { grid-template-columns:1fr 1fr; gap:var(--sp-3); }
+}
+</style>
 </head>
 <body>
 
-<!-- ─── Mobile Menu ───────────────────────────────────── -->
-<div id="mobile-menu">
-  <button id="mobile-close" onclick="closeMobile()">✕</button>
-  <a href="#problem" onclick="closeMobile()">Why Lusovex</a>
-  <a href="#demo" onclick="closeMobile()">How It Works</a>
-  <a href="#features" onclick="closeMobile()">Features</a>
-  <a href="#pricing" onclick="closeMobile()">Pricing</a>
-  <a href="#faq" onclick="closeMobile()">FAQ</a>
-</div>
-
-<!-- ─── Nav ──────────────────────────────────────────────── -->
-<nav id="nav">
-  <div class="container">
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">
-        <div class="nav-logo-icon">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
-            <circle cx="9" cy="9" r="2" fill="white"/>
-          </svg>
-        </div>
-        Lusovex<span>.</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#problem">Why Lusovex</a></li>
-        <li><a href="#demo">How It Works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="#pricing" class="btn btn-outline" style="font-size:14px; padding:10px 20px;">View Pricing</a>
-        <a href="#pricing" class="btn btn-primary" style="font-size:14px; padding:10px 22px;">Get Started →</a>
-      </div>
-      <div class="nav-toggle" onclick="openMobile()">
-        <span></span><span></span><span></span>
-      </div>
-    </div>
-  </div>
+<nav>
+  <div class="nav-logo">L<span class="v">V</span>X</div>
+  <ul class="nav-links">
+    <li><a href="#units">What we build</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="/suite/">Suite</a></li>
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/products/">Products</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a href="/suite/" class="nav-cta">Lusovex Suite →</a>
 </nav>
 
-<!-- ─── Hero ──────────────────────────────────────────────── -->
+<a href="/suite/" class="sticky-m">Explore Lusovex Suite →</a>
+
 <section id="hero">
-  <div class="hero-bg-glow"></div>
-  <div class="hero-bg-glow-2"></div>
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-badge">
-          <span class="badge">
-            <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#e94560"/></svg>
-            B2B Prospecting Engine
-          </span>
-        </div>
-        <h1 class="hero-h1">
-          Find leads.<br>
-          Get emails.<br>
-          <em>Close deals faster.</em>
-        </h1>
-        <p class="hero-sub">
-          Lusovex Suite scrapes any city on Google Maps, verifies emails automatically, and exports a clean Excel sheet — in under 2 minutes. No per-credit limits. No Apollo subscription.
-        </p>
-        <div class="hero-actions">
-          <a href="#pricing" class="btn btn-primary">
-            Start for free →
-          </a>
-          <a href="#demo" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <circle cx="8" cy="8" r="7" stroke="white" stroke-width="1.5"/>
-              <path d="M6.5 5.5L10.5 8L6.5 10.5V5.5Z" fill="white"/>
-            </svg>
-            Watch demo
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-num">
-              <span id="counter-leads">0</span>
-              <span class="unit"> leads</span>
-            </div>
-            <div class="stat-label">in 2 minutes</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">
-              <span id="counter-emails">0</span>
-              <span class="unit">%</span>
-            </div>
-            <div class="stat-label">email hit rate</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">
-              €<span id="counter-cost">0</span>
-            </div>
-            <div class="stat-label">per-credit cost</div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-float-badge hero-float-badge-2" style="animation-delay:0.5s">
-          ✓ 20 leads found in 1m 47s
-        </div>
-        <div class="dashboard-mockup">
-          <div class="mockup-bar">
-            <div class="mockup-dot"></div>
-            <div class="mockup-dot"></div>
-            <div class="mockup-dot"></div>
-            <div class="mockup-title-bar">
-              <span>lusovex://suite/leads</span>
-            </div>
-          </div>
-          <div class="mockup-body">
-            <div class="mockup-search">
-              <div class="mockup-input"><span>Dentistas · Lisboa, Portugal</span></div>
-              <div class="mockup-btn"><span>Search</span></div>
-            </div>
-            <div class="mockup-table-head">
-              <span>Business</span>
-              <span>Email</span>
-              <span>City</span>
-              <span>Score</span>
-            </div>
-            <div class="mockup-row">
-              <span>Clínica Dental Norte</span>
-              <span class="email">✓ found</span>
-              <span>Lisboa</span>
-              <span><div class="pill pill-green">92</div></span>
-            </div>
-            <div class="mockup-row">
-              <span>DentalPro Cascais</span>
-              <span class="email">✓ found</span>
-              <span>Cascais</span>
-              <span><div class="pill pill-green">87</div></span>
-            </div>
-            <div class="mockup-row">
-              <span>Sorriso Azul</span>
-              <span class="email">✓ found</span>
-              <span>Sintra</span>
-              <span><div class="pill pill-blue">74</div></span>
-            </div>
-            <div class="mockup-row">
-              <span>Ortho Lisboa Centre</span>
-              <span style="color:#fbbf24">~ checking</span>
-              <span>Lisboa</span>
-              <span><div class="pill pill-yellow">61</div></span>
-            </div>
-            <div class="mockup-footer">
-              <span>20 leads · 15 emails found (75%)</span>
-              <div class="mockup-export">↓ Export Excel</div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-float-badge hero-float-badge-1" style="animation-delay:1.2s">
-          🇵🇹 Saved €147/mo vs Apollo+Hunter
-        </div>
-      </div>
-    </div>
+  <div class="hero-ghost" aria-hidden="true">Lusovex</div>
+  <p class="hero-label">— Coimbra, Portugal — founded 2026</p>
+  <h1 class="hero-h">
+    <span class="reveal-w"><span class="reveal-t">Ventures</span></span>
+    <span class="reveal-w"><span class="reveal-t">that <em>compound.</em></span></span>
+  </h1>
+  <p class="hero-sub anim">8 revenue units running simultaneously. AI automation, web, content, products, and B2B software — compounding toward one goal.</p>
+  <div class="hero-actions anim">
+    <a href="#units" class="btn-primary">Explore what we build</a>
+    <a href="/suite/" class="btn-outline">Lusovex Suite — B2B tool ↗</a>
   </div>
 </section>
 
-<!-- ─── Trust Bar ──────────────────────────────────────────── -->
-<div id="trust">
-  <div class="container">
-    <div class="trust-inner">
-      <span class="trust-label">Replaces tools like</span>
-      <div class="trust-logos">
-        <span class="trust-logo">Apollo.io</span>
-        <span class="trust-logo">Hunter.io</span>
-        <span class="trust-logo">Google Maps</span>
-        <span class="trust-logo">ZoomInfo</span>
-        <span class="trust-logo">Clearbit</span>
-      </div>
-    </div>
+<div id="stats">
+  <div class="stat-item anim">
+    <div class="stat-n">8<sup>units</sup></div>
+    <div class="stat-l">Revenue units running</div>
+  </div>
+  <div class="stat-item anim">
+    <div class="stat-n">€0<sup>&nbsp;</sup></div>
+    <div class="stat-l">API cost — BYOK model</div>
+  </div>
+  <div class="stat-item anim">
+    <div class="stat-n">75<sup>%</sup></div>
+    <div class="stat-l">Email hit rate — Suite</div>
+  </div>
+  <div class="stat-item anim">
+    <div class="stat-n">PT<sup>&nbsp;</sup></div>
+    <div class="stat-l">Based in Coimbra</div>
   </div>
 </div>
 
-<!-- ─── Problem ───────────────────────────────────────────── -->
-<section id="problem">
-  <div class="container">
-    <div class="problem-header reveal">
-      <div class="section-label">The Problem</div>
-      <h2>You're wasting hours on manual prospecting</h2>
-      <p>Every hour spent copying from Google Maps is an hour not spent closing. The tools that fix this cost a fortune — and charge you for every single contact.</p>
+<section id="units">
+  <div class="units-intro anim">
+    <p class="s-label"><span class="em">01</span> — What we build</p>
+    <h2 class="s-h">Eight units.<br><strong>One compound machine.</strong></h2>
+    <div class="line-mark"><span></span><span></span></div>
+    <p style="color:var(--g600);font-size:16px;line-height:1.75;margin-top:var(--sp-3)">Each unit operates independently, shares knowledge, and feeds the others. Every product sells. Every service compounds. Every lesson gets encoded.</p>
+  </div>
+  <div class="units-grid anim">
+    <div class="unit-card featured">
+      <div class="unit-n">— 01 / Products</div>
+      <div class="unit-name">Lusovex Suite</div>
+      <p class="unit-desc">B2B lead generation software. Search Google Maps, find emails, export to Excel — in 2 minutes. No per-credit limits.</p>
+      <span class="unit-tag"><a href="/suite/">View product ↗</a></span>
     </div>
-    <div class="problem-grid">
-      <div class="problem-card reveal reveal-delay-1">
-        <div class="problem-icon">⏱️</div>
-        <h3>Hours lost to manual research</h3>
-        <p>Searching Google Maps, copying business names, hunting for emails one by one. A junior SDR spends 4+ hours to build a 50-lead list that should take 5 minutes.</p>
-        <span class="problem-cost">4h+ per 50 leads</span>
+    <div class="unit-card">
+      <div class="unit-n">— 02 / Services</div>
+      <div class="unit-name">Automation</div>
+      <p class="unit-desc">AI chatbots, workflow automation, API integrations. We build systems that replace repetitive work permanently.</p>
+      <span class="unit-tag"><a href="/services/#automation">From €200/mo</a></span>
+    </div>
+    <div class="unit-card">
+      <div class="unit-n">— 03 / Services</div>
+      <div class="unit-name">Web & SEO</div>
+      <p class="unit-desc">Modern websites with SEO architecture built in from day one. Designed to rank, not just look good.</p>
+      <span class="unit-tag"><a href="/services/#web">From €500</a></span>
+    </div>
+    <div class="unit-card">
+      <div class="unit-n">— 04 / Services</div>
+      <div class="unit-name">Social Media</div>
+      <p class="unit-desc">Social media management for local businesses. Content, scheduling, community — fully handled.</p>
+      <span class="unit-tag"><a href="/services/#social">From €150/mo</a></span>
+    </div>
+    <div class="unit-card">
+      <div class="unit-n">— 05 / Products</div>
+      <div class="unit-name">Digital Products</div>
+      <p class="unit-desc">Templates, toolkits, and content packs. Notion systems, cold email swipes, local SEO toolkits — ready to download.</p>
+      <span class="unit-tag"><a href="/products/">Browse products</a></span>
+    </div>
+    <div class="unit-card">
+      <div class="unit-n">— 06 / Content</div>
+      <div class="unit-name">SEO Content</div>
+      <p class="unit-desc">Affiliate articles and service pages written to rank organically. Topical authority built systematically.</p>
+      <span class="unit-tag">Active</span>
+    </div>
+  </div>
+</section>
+
+<section id="featured">
+  <div class="featured-wrap">
+    <div class="featured-screen anim">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="screen-url">lusovex://suite/leads — 20 results</span>
       </div>
-      <div class="problem-card reveal reveal-delay-2">
-        <div class="problem-icon">💸</div>
-        <h3>Per-credit tools bleed your budget</h3>
-        <p>Apollo charges €99/mo and limits your credits. Hunter.io costs €49/mo for basic email lookup. You're paying monthly subscription fees before you've booked a single call.</p>
-        <span class="problem-cost">€148+/mo in subscriptions</span>
+      <div class="screen-row"><span class="screen-name">Clínica Dental Norte · Lisboa</span><span class="tag-g">✓ email found</span></div>
+      <div class="screen-row"><span class="screen-name">DentalPro Cascais · Cascais</span><span class="tag-g">✓ email found</span></div>
+      <div class="screen-row"><span class="screen-name">Sorriso Azul · Sintra</span><span class="tag-g">✓ email found</span></div>
+      <div class="screen-row"><span class="screen-name">Ortho Lisboa Centre · Lisboa</span><span class="tag-y">~ enriching</span></div>
+      <div class="screen-row"><span class="screen-name">Instituto Dentário do Parque</span><span class="tag-g">✓ email found</span></div>
+      <div class="screen-foot">
+        <span>20 leads · 15 emails (75%)</span>
+        <button class="screen-btn">↓ Export Excel</button>
       </div>
-      <div class="problem-card reveal reveal-delay-3">
-        <div class="problem-icon">🗂️</div>
-        <h3>Data scattered across 5 tools</h3>
-        <p>Maps for discovery. Hunter for emails. Sheets for tracking. A CRM for outreach. No single place to go from "find business" to "send email" without context switching.</p>
-        <span class="problem-cost">5 tools, no workflow</span>
+    </div>
+    <div class="featured-content">
+      <p class="s-label"><span class="em">Featured</span> — Lusovex Suite</p>
+      <h2 class="s-h anim">B2B lead generation.<br><em>Without the subscription overhead.</em></h2>
+      <div class="line-mark"><span></span><span></span></div>
+      <p class="anim" style="color:var(--g600);font-size:16px;line-height:1.75;margin-top:var(--sp-2)">Search any business category on Google Maps, enrich with emails automatically, export to Excel. No per-credit limits. No hosted database. Your data stays on your machine.</p>
+      <ul class="anim" style="list-style:none;margin-top:var(--sp-3);">
+        <li style="padding:6px 0;font-size:14px;color:var(--g600);border-bottom:1px solid var(--border);display:flex;gap:8px"><span style="color:var(--crimson)">—</span> 20 leads per search in under 2 minutes</li>
+        <li style="padding:6px 0;font-size:14px;color:var(--g600);border-bottom:1px solid var(--border);display:flex;gap:8px"><span style="color:var(--crimson)">—</span> 75% email discovery rate</li>
+        <li style="padding:6px 0;font-size:14px;color:var(--g600);border-bottom:1px solid var(--border);display:flex;gap:8px"><span style="color:var(--crimson)">—</span> Bring Your Own API key — €0 API cost</li>
+        <li style="padding:6px 0;font-size:14px;color:var(--g600);display:flex;gap:8px"><span style="color:var(--crimson)">—</span> Starts at €12/month</li>
+      </ul>
+      <div class="featured-cta">
+        <a href="/suite/" class="btn-primary">See Lusovex Suite</a>
+        <a href="/suite/#pricing" class="btn-nav">Pricing →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── Product Demo ───────────────────────────────────────── -->
-<section id="demo">
-  <div class="demo-bg"></div>
-  <div class="container">
-    <div class="demo-grid">
-      <div>
-        <div class="demo-header reveal">
-          <div class="section-label" style="color: var(--crimson)">How It Works</div>
-          <h2 style="color: var(--white)">From zero to 20 verified leads<br>in under 2 minutes</h2>
-          <p>Three steps. No setup. No API limits. Just leads.</p>
-        </div>
-        <div class="steps">
-          <div class="step reveal reveal-delay-1">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <h3>Search</h3>
-              <p>Enter a business type and any city. Lusovex queries Google Maps using your own API key — no per-search charges, no rate limits beyond your own quota.</p>
-            </div>
-          </div>
-          <div class="step reveal reveal-delay-2">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <h3>Enrich</h3>
-              <p>Every result gets automatically enriched: website scraped, email guessed and verified, lead score calculated from 6 signals. 75% of leads come back with a confirmed email.</p>
-            </div>
-          </div>
-          <div class="step reveal reveal-delay-3">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <h3>Export</h3>
-              <p>One click exports your full list to Excel or CSV — business name, address, phone, website, email, score. Ready to paste into any CRM or cold email tool.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <div class="demo-panel">
-          <div class="demo-panel-header">
-            <div class="mockup-dot"></div>
-            <div class="mockup-dot"></div>
-            <div class="mockup-dot"></div>
-            <span>Lusovex Suite — Lead Search</span>
-          </div>
-          <div class="demo-panel-body">
-            <div class="demo-tabs">
-              <div class="demo-tab active">Search</div>
-              <div class="demo-tab">Enrich</div>
-              <div class="demo-tab">Export</div>
-            </div>
-            <div class="demo-section-title">Target</div>
-            <div class="demo-row">
-              <div class="demo-field">
-                <span class="demo-field-icon">🏢</span>
-                <span>Advogados</span>
-              </div>
-              <div class="demo-field">
-                <span class="demo-field-icon">📍</span>
-                <span>Porto, Portugal</span>
-              </div>
-              <div class="demo-run-btn">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="white"><path d="M2 2L10 6L2 10V2Z"/></svg>
-                Run
-              </div>
-            </div>
-            <div class="demo-progress">
-              <div class="demo-progress-fill"></div>
-            </div>
-            <div class="demo-progress-label">Enriching emails... 15 / 20 complete</div>
-            <div class="demo-mini-row head">
-              <span>Business</span>
-              <span>Email</span>
-              <span>City</span>
-              <span>Score</span>
-            </div>
-            <div class="demo-mini-row">
-              <span>Ferreira & Assoc.</span>
-              <span class="found">✓ verified</span>
-              <span>Porto</span>
-              <span><div class="pill pill-green" style="font-size:9px">94</div></span>
-            </div>
-            <div class="demo-mini-row">
-              <span>Lopes Advocacia</span>
-              <span class="found">✓ verified</span>
-              <span>Porto</span>
-              <span><div class="pill pill-green" style="font-size:9px">88</div></span>
-            </div>
-            <div class="demo-mini-row">
-              <span>Studio Legal PT</span>
-              <span class="found">✓ verified</span>
-              <span>Matosinhos</span>
-              <span><div class="pill pill-blue" style="font-size:9px">71</div></span>
-            </div>
-            <div class="demo-mini-row">
-              <span>Costa & Filhos</span>
-              <span style="color:#fbbf24; font-size:11px; font-family:'Inter',sans-serif">~ checking</span>
-              <span>Gaia</span>
-              <span><div class="pill pill-yellow" style="font-size:9px">65</div></span>
-            </div>
-            <div class="demo-mini-row">
-              <span>Aljubarrota Law</span>
-              <span class="found">✓ verified</span>
-              <span>Porto</span>
-              <span><div class="pill pill-green" style="font-size:9px">79</div></span>
-            </div>
-            <div style="margin-top:14px; padding-top:12px; border-top: 1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:11px; color:rgba(255,255,255,0.3); font-family:'Inter',sans-serif">15/20 emails found · 1m 34s</span>
-              <div style="display:flex; gap:6px;">
-                <div style="background:rgba(45,106,79,0.2); border:1px solid rgba(45,106,79,0.3); border-radius:5px; padding:4px 10px; font-size:10px; font-weight:700; color:#60d4a0; font-family:'Space Grotesk',sans-serif;">↓ CSV</div>
-                <div style="background:rgba(45,106,79,0.2); border:1px solid rgba(45,106,79,0.3); border-radius:5px; padding:4px 10px; font-size:10px; font-weight:700; color:#60d4a0; font-family:'Space Grotesk',sans-serif;">↓ Excel</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<section id="about">
+  <div class="about-ghost" aria-hidden="true">Build</div>
+  <p class="s-label anim"><span class="em">02</span> — About Lusovex</p>
+  <h2 class="s-h anim">Built in Coimbra.<br><strong>Running globally.</strong></h2>
+  <div class="line-mark"><span></span><span></span></div>
+  <div class="about-grid">
+    <div class="about-text anim">
+      <p>Lusovex was founded in March 2026 in Coimbra, Portugal. We operate 8 revenue units simultaneously — each one independent, each one feeding the others with knowledge and capital.</p>
+      <p>We don't build one thing and hope it works. We build in parallel, compound learning across units, and automate everything that can be automated.</p>
+      <p>The WAT model — Workflows, Agent, Tools — governs how every task gets executed. Every mistake becomes a lesson. Every lesson becomes a skill. Every skill becomes a system.</p>
+    </div>
+    <div class="anim">
+      <ul class="value-list" style="list-style:none">
+        <li class="value-item">
+          <span class="value-n">01</span>
+          <div class="value-body"><strong>Compound by default</strong><p>Every revenue unit compounds the others. A lesson from Suite becomes a blog post. A blog post becomes a Fiverr service. A Fiverr review becomes a client.</p></div>
+        </li>
+        <li class="value-item">
+          <span class="value-n">02</span>
+          <div class="value-body"><strong>Automate the boring, own the creative</strong><p>We automate distribution, data collection, and reporting so energy goes to building, writing, and designing — the things that actually compound.</p></div>
+        </li>
+        <li class="value-item">
+          <span class="value-n">03</span>
+          <div class="value-body"><strong>No fluff. Results or silence.</strong><p>Every metric tracked. Every product launched with intent. We don't ship things to feel busy. We ship things to generate revenue and learn.</p></div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ─── Features ───────────────────────────────────────────── -->
-<section id="features">
-  <div class="container">
-    <div class="features-header reveal">
-      <div class="section-label">Features</div>
-      <h2>Everything a prospecting team needs</h2>
-      <p>Six tools in one dashboard. No integrations required.</p>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card reveal reveal-delay-1">
-        <div class="feature-icon">🗺️</div>
-        <h3>Google Maps Search</h3>
-        <p>Search any business type across any city or region. Your own API key means no per-search fees and full control over your data.</p>
-        <span class="feature-tag">BYOK — Bring Your Own Key</span>
-      </div>
-      <div class="feature-card reveal reveal-delay-2">
-        <div class="feature-icon">📧</div>
-        <h3>Email Enrichment</h3>
-        <p>Multi-source email discovery: website scraping, pattern guessing, MX validation. 75% average hit rate across tested niches.</p>
-        <span class="feature-tag">75% hit rate</span>
-      </div>
-      <div class="feature-card reveal reveal-delay-3">
-        <div class="feature-icon">📊</div>
-        <h3>Excel & CSV Export</h3>
-        <p>One-click export to formatted Excel or CSV. Fields include name, address, phone, website, email, and lead score. CRM-ready.</p>
-        <span class="feature-tag">Instant export</span>
-      </div>
-      <div class="feature-card reveal reveal-delay-1">
-        <div class="feature-icon">⭐</div>
-        <h3>Lead Scoring</h3>
-        <p>Automatic 0–100 score based on website quality, review count, email availability, social presence, and more. Focus on the best leads first.</p>
-        <span class="feature-tag">6-signal scoring</span>
-      </div>
-      <div class="feature-card reveal reveal-delay-2">
-        <div class="feature-icon">🏷️</div>
-        <h3>Status Tracking</h3>
-        <p>Tag leads as New, Contacted, Replied, or Closed. Built-in pipeline view keeps your outreach organised without a separate CRM.</p>
-        <span class="feature-tag">Built-in CRM-lite</span>
-      </div>
-      <div class="feature-card reveal reveal-delay-3">
-        <div class="feature-icon">🌍</div>
-        <h3>Multi-City Batching</h3>
-        <p>Queue searches across multiple cities in one run. Wake up to 200 enriched leads across 10 cities. Runs locally while you sleep.</p>
-        <span class="feature-tag">Batch mode</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Pricing ────────────────────────────────────────────── -->
-<section id="pricing">
-  <div class="container">
-    <div class="pricing-header reveal">
-      <div class="section-label">Pricing</div>
-      <h2>Simple, flat pricing</h2>
-      <p>No per-credit limits. No surprise overages. Cancel any time.</p>
-    </div>
-    <div class="billing-toggle reveal">
-      <span class="toggle-label active" id="label-monthly">Monthly</span>
-      <div class="toggle-switch" id="billing-toggle" onclick="toggleBilling()">
-        <div class="toggle-knob"></div>
-      </div>
-      <span class="toggle-label" id="label-annual">Annual</span>
-      <span class="save-badge">Save 2 months</span>
-    </div>
-    <div class="pricing-grid">
-      <!-- Starter -->
-      <div class="plan-card reveal reveal-delay-1">
-        <div class="plan-name">Starter</div>
-        <div class="plan-price">
-          <span class="plan-currency">€</span>
-          <span class="plan-amount" data-monthly="12" data-annual="10">12</span>
-          <span class="plan-period">/mo</span>
-        </div>
-        <p class="plan-desc">For solo founders and freelancers testing outbound prospecting.</p>
-        <hr class="plan-divider">
-        <ul class="plan-features">
-          <li><span class="check-icon">✓</span>Google Maps lead scraper</li>
-          <li><span class="check-icon">✓</span>Dashboard with status tracking</li>
-          <li><span class="check-icon">✓</span>CSV & Excel export</li>
-          <li><span class="check-icon">✓</span>Up to 500 leads/month</li>
-          <li><span class="check-icon">✓</span>1 seat</li>
-          <li><span class="check-icon">✓</span>Email support</li>
-        </ul>
-        <a href="#" class="plan-cta plan-cta-outline">Get Starter →</a>
-      </div>
-      <!-- Pro (highlighted) -->
-      <div class="plan-card highlighted reveal reveal-delay-2">
-        <div class="plan-popular">⭐ Best Value</div>
-        <div class="plan-name">Pro</div>
-        <div class="plan-price">
-          <span class="plan-currency">€</span>
-          <span class="plan-amount" data-monthly="24" data-annual="20">24</span>
-          <span class="plan-period">/mo</span>
-        </div>
-        <p class="plan-desc">For sales teams that want verified emails and intelligent lead scoring.</p>
-        <hr class="plan-divider">
-        <ul class="plan-features">
-          <li><span class="check-icon">✓</span>Everything in Starter</li>
-          <li><span class="check-icon">✓</span>Email enrichment (75% hit rate)</li>
-          <li><span class="check-icon">✓</span>Lead scoring engine</li>
-          <li><span class="check-icon">✓</span>Multi-city batch mode</li>
-          <li><span class="check-icon">✓</span>Up to 2,000 leads/month</li>
-          <li><span class="check-icon">✓</span>3 seats</li>
-          <li><span class="check-icon">✓</span>Priority support</li>
-        </ul>
-        <a href="#" class="plan-cta plan-cta-solid">Get Pro →</a>
-      </div>
-      <!-- Agency -->
-      <div class="plan-card reveal reveal-delay-3">
-        <div class="plan-name">Agency</div>
-        <div class="plan-price">
-          <span class="plan-currency">€</span>
-          <span class="plan-amount" data-monthly="49" data-annual="40">49</span>
-          <span class="plan-period">/mo</span>
-        </div>
-        <p class="plan-desc">For agencies and growth teams running outreach at scale across clients.</p>
-        <hr class="plan-divider">
-        <ul class="plan-features">
-          <li><span class="check-icon">✓</span>Everything in Pro</li>
-          <li><span class="check-icon">✓</span>Cold email templates library</li>
-          <li><span class="check-icon">✓</span>Outreach sequencer</li>
-          <li><span class="check-icon">✓</span>Unlimited leads</li>
-          <li><span class="check-icon">✓</span>5 seats</li>
-          <li><span class="check-icon">✓</span>White-label export</li>
-          <li><span class="check-icon">✓</span>Dedicated onboarding</li>
-        </ul>
-        <a href="#" class="plan-cta plan-cta-outline">Get Agency →</a>
-      </div>
-    </div>
-    <p class="pricing-note reveal">
-      All plans include a <strong>14-day free trial</strong>. No credit card required. Cancel any time with one click.
-    </p>
-  </div>
-</section>
-
-<!-- ─── Social Proof ───────────────────────────────────────── -->
-<section id="proof">
-  <div class="container">
-    <div class="proof-header reveal">
-      <div class="section-label" style="color: var(--crimson)">Results</div>
-      <h2>The numbers speak</h2>
-      <p>Real outcomes from real prospecting workflows.</p>
-    </div>
-    <div class="proof-stats">
-      <div class="proof-stat reveal reveal-delay-1">
-        <span class="proof-stat-num">20<em> leads</em></span>
-        <span class="proof-stat-label">generated in under 2 minutes</span>
-      </div>
-      <div class="proof-stat reveal reveal-delay-2">
-        <span class="proof-stat-num">75<em>%</em></span>
-        <span class="proof-stat-label">average email hit rate</span>
-      </div>
-      <div class="proof-stat reveal reveal-delay-3">
-        <span class="proof-stat-num">€<em>0</em></span>
-        <span class="proof-stat-label">cost per API search (BYOK)</span>
-      </div>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial reveal reveal-delay-1">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"I used to spend a full morning building prospect lists. Now it's 5 minutes before my coffee cools down. The email enrichment alone saves me €80/mo over Hunter."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar" style="background: #3b82f6;">R</div>
-          <div class="author-info">
-            <strong>Ricardo M.</strong>
-            <span>Freelance Marketing Consultant, Lisbon</span>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial reveal reveal-delay-2">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"We run outbound for 6 clients. Lusovex replaced our Apollo subscription entirely. The multi-city batch mode is the killer feature — wake up to 300 fresh leads."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar" style="background: var(--crimson);">S</div>
-          <div class="author-info">
-            <strong>Sara K.</strong>
-            <span>Agency Owner, Porto</span>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial reveal reveal-delay-3">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"Runs on my own laptop, my own API key. No one owns my data. The lead scoring is surprisingly accurate — the top-scored leads convert 3x better."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar" style="background: var(--green);">T</div>
-          <div class="author-info">
-            <strong>Tomas B.</strong>
-            <span>B2B SaaS Founder, Madrid</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FAQ ────────────────────────────────────────────────── -->
-<section id="faq">
-  <div class="container">
-    <div class="faq-header reveal">
-      <div class="section-label">FAQ</div>
-      <h2>Common questions</h2>
-      <p>Everything you need to know before getting started.</p>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          Do I need a Google API key?
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Yes — and that's a feature, not a bug. By using your own Google Maps API key (BYOK), you control your costs and your data. Google provides $200/month in free Maps API credits, which is more than enough for most users. Lusovex never proxies your searches through our servers, so there are zero per-credit charges from us.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          Is Lusovex GDPR compliant?
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Lusovex collects publicly available business data — names, addresses, websites, and publicly listed contact information — which is generally permissible under GDPR for B2B prospecting with a legitimate interest basis. The software runs locally on your machine; no lead data is ever stored on our servers. You remain the data controller and are responsible for how you use the data in your outreach.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          What cities and countries does it work in?
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Anywhere Google Maps has business listings — which is virtually every city globally. Lusovex has been tested across Portugal, Spain, France, the UK, Germany, Brazil, and the US. If a business shows up on Google Maps, Lusovex can find it. There are no geographic restrictions built into the software.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          Can I export to my CRM?
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Yes. Lusovex exports to CSV and Excel (XLSX) with standardised column headers that are directly importable into HubSpot, Pipedrive, Salesforce, Notion, Airtable, and any other CRM that accepts CSV. The Agency plan also includes one-click formatting presets for the most popular CRMs.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          What sources does the email enrichment use?
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Email enrichment works in three layers: (1) direct scraping of the business website's contact pages, (2) pattern-based guessing using common business email formats combined with MX record validation, and (3) cross-referencing social and directory profiles. Only emails that pass SMTP verification are marked as "verified". This multi-layer approach is why we consistently hit 75%+ on tested niches.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── CTA ────────────────────────────────────────────────── -->
 <section id="cta">
-  <div class="cta-glow"></div>
-  <div class="container">
-    <div class="cta-inner reveal">
-      <div class="section-label" style="justify-content:center; display:flex; margin-bottom:20px">Start today</div>
-      <h2>Start finding leads today</h2>
-      <p>20 leads in 2 minutes. 75% with verified emails. No Apollo subscription required.</p>
-      <div class="cta-actions">
-        <a href="#pricing" class="btn btn-primary" style="font-size:16px; padding:16px 32px;">
-          Get started free →
-        </a>
-        <a href="#demo" class="btn btn-outline" style="font-size:16px; padding:16px 32px;">
-          See how it works
-        </a>
-      </div>
-      <p class="cta-guarantee">
-        <strong>14-day free trial.</strong> No credit card. Cancel any time.
-      </p>
-    </div>
+  <div class="cta-ghost" aria-hidden="true">Start</div>
+  <p class="s-label anim" style="text-align:center;justify-content:center"><span class="em">—</span> Work with us</p>
+  <h2 class="cta-h anim">Need a website, automation,<br>or <em>B2B leads?</em></h2>
+  <div class="cta-actions anim">
+    <a href="/services/" class="btn-cta-dark">Explore services</a>
+    <a href="/suite/" class="btn-primary">Try Lusovex Suite</a>
   </div>
+  <p class="cta-note anim">Based in Coimbra · Working globally · Fast turnaround</p>
 </section>
 
-<!-- ─── Footer ─────────────────────────────────────────────── -->
-<footer id="footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="#" class="nav-logo" style="font-size:20px;">
-          <div class="nav-logo-icon">
-            <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
-              <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle cx="9" cy="9" r="2" fill="white"/>
-            </svg>
-          </div>
-          Lusovex<span>.</span>
-        </a>
-        <p>B2B prospecting engine for sales teams that need results, not spreadsheets. Built for speed. Priced for everyone.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Product</h4>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">L<span class="v">V</span>X</div>
+      <p class="footer-tagline">Ventures that compound.</p>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-nav-group">
+        <h4>Products</h4>
         <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#demo">How It Works</a></li>
-          <li><a href="#">Changelog</a></li>
+          <li><a href="/suite/">Lusovex Suite</a></li>
+          <li><a href="/products/">Digital Products</a></li>
+          <li><a href="/products/#free">Free Resources</a></li>
         </ul>
       </div>
-      <div class="footer-col">
+      <div class="footer-nav-group">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services/#automation">AI Automation</a></li>
+          <li><a href="/services/#web">Web & SEO</a></li>
+          <li><a href="/services/#social">Social Media</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-group">
         <h4>Company</h4>
         <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Affiliates</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">GDPR</a></li>
-          <li><a href="#">Cookies</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2025 Lusovex. All rights reserved.</span>
-      <span class="footer-tagline">Ventures that compound.</span>
-    </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Lusovex — Coimbra, Portugal</p>
+    <ul class="footer-links">
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul>
   </div>
 </footer>
 
-<!-- ─── Scripts ─────────────────────────────────────────────── -->
 <script>
-  // ── Nav scroll behavior
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // ── Mobile menu
-  function openMobile() {
-    document.getElementById('mobile-menu').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMobile() {
-    document.getElementById('mobile-menu').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  // ── Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        revealObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach(el => revealObs.observe(el));
-
-  // ── Animated counters
-  function animateCounter(el, target, duration, suffix) {
-    let start = 0;
-    const step = target / (duration / 16);
-    const timer = setInterval(() => {
-      start = Math.min(start + step, target);
-      el.textContent = Math.floor(start);
-      if (start >= target) clearInterval(timer);
-    }, 16);
-  }
-  const heroObs = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      animateCounter(document.getElementById('counter-leads'), 20, 1200);
-      animateCounter(document.getElementById('counter-emails'), 75, 1800);
-      animateCounter(document.getElementById('counter-cost'), 0, 400);
-      heroObs.disconnect();
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.classList.add('vis');
+        e.target.querySelectorAll('.line-mark').forEach(m => m.classList.add('vis'));
+      }, i * 60);
+      obs.unobserve(e.target);
     }
-  }, { threshold: 0.3 });
-  heroObs.observe(document.getElementById('hero'));
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.anim, .reveal-w').forEach(el => obs.observe(el));
 
-  // ── FAQ accordion
-  function toggleFaq(btn) {
-    const item = btn.closest('.faq-item');
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
-  }
+const lineObs = new IntersectionObserver((e) => {
+  e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('vis'); lineObs.unobserve(x.target); } });
+}, { threshold: 0.3 });
+document.querySelectorAll('.line-mark').forEach(el => lineObs.observe(el));
 
-  // ── Billing toggle
-  let isAnnual = false;
-  function toggleBilling() {
-    isAnnual = !isAnnual;
-    const toggle = document.getElementById('billing-toggle');
-    toggle.classList.toggle('annual', isAnnual);
-    document.getElementById('label-monthly').classList.toggle('active', !isAnnual);
-    document.getElementById('label-annual').classList.toggle('active', isAnnual);
-    document.querySelectorAll('.plan-amount').forEach(el => {
-      el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
-    });
-  }
+// Hero immediate
+document.querySelectorAll('#hero .reveal-w').forEach((el, i) => setTimeout(() => el.classList.add('vis'), 200 + i * 110));
+document.querySelectorAll('#hero .anim, #stats .anim').forEach((el, i) => setTimeout(() => el.classList.add('vis'), 500 + i * 80));
+
+// Hero parallax
+const hg = document.querySelector('.hero-ghost');
+window.addEventListener('scroll', () => {
+  if(hg && window.scrollY < window.innerHeight) hg.style.transform = `translateY(calc(-55% + ${window.scrollY * 0.25}px))`;
+}, { passive:true });
 </script>
 </body>
 </html>

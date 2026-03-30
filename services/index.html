@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Lusovex | Automation, Web & SEO, Social Media, Content</title>
+<meta name="description" content="Lusovex offers AI automation, web development, social media management, and SEO content services for businesses in Portugal and Europe. Monthly retainers from €150.">
+<link rel="canonical" href="https://lusovex.me/services/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Lusovex Services",
+  "description": "Digital services offered by Lusovex — automation, web development, social media, and SEO content.",
+  "url": "https://lusovex.me/services/",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Service",
+        "name": "AI Automation & Chatbots",
+        "description": "AI chatbots, workflow automation, and API integrations for local businesses. Monthly retainers from €200.",
+        "provider": {"@type": "Organization", "name": "Lusovex"},
+        "offers": {"@type": "Offer", "price": "200", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "200", "priceCurrency": "EUR", "unitText": "MONTH"}}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Service",
+        "name": "Web Development & SEO",
+        "description": "Fast, modern websites with technical SEO built in. Project fees from €500.",
+        "provider": {"@type": "Organization", "name": "Lusovex"},
+        "offers": {"@type": "Offer", "price": "500", "priceCurrency": "EUR"}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Service",
+        "name": "Social Media Management",
+        "description": "Content creation and community management for local businesses in Portugal. Monthly retainers from €150.",
+        "provider": {"@type": "Organization", "name": "Lusovex"},
+        "offers": {"@type": "Offer", "price": "150", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "150", "priceCurrency": "EUR", "unitText": "MONTH"}}
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What automation services does Lusovex offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lusovex builds AI chatbots, workflow automations, and API integrations for local businesses. We connect tools like CRMs, booking systems, and communication platforms so they work together automatically. Retainers start at €200 per month depending on complexity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a website cost with Lusovex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Website projects start at €500 for simple landing pages and go up to €2,000 for multi-page sites with full technical SEO. All sites are built for performance and Core Web Vitals compliance. Optional maintenance retainers are available after launch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Lusovex offer social media management in Portugal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lusovex manages social media for local businesses across Portugal, primarily Instagram and LinkedIn. Services include content creation, scheduling, and community management. Monthly retainers range from €150 to €400 depending on the number of platforms and post frequency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is SEO content and how does Lusovex produce it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SEO content is article content designed to rank in Google search results for specific keywords. Lusovex produces topical authority clusters — groups of interlinked articles that dominate a niche. We use keyword research, atomic answer frameworks, and schema markup to maximize AI search visibility."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a1a2e;
+  --navy-mid: #16213e;
+  --navy-light: #1e2235;
+  --crimson: #e94560;
+  --white: #f8f9fa;
+  --muted: rgba(248,249,250,0.45);
+  --border: rgba(248,249,250,0.07);
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(26,26,46,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--crimson); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--white); }
+
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--crimson);
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.nav-cta:hover { opacity: 0.85; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(233,69,96,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.hero-ghost {
+  position: absolute;
+  bottom: -20px;
+  right: -40px;
+  font-family: var(--font-head);
+  font-size: 200px;
+  font-weight: 700;
+  color: rgba(248,249,250,0.025);
+  letter-spacing: -0.06em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb a {
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover { text-decoration: underline; }
+
+.section-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-mark::before,
+.section-mark::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--crimson);
+}
+
+.section-mark::before { width: 32px; }
+.section-mark::after { flex: 1; max-width: 48px; }
+
+.section-mark span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--crimson);
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+  padding: 96px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  margin-bottom: 64px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--crimson);
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+/* ── SERVICE CARDS ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.service-card {
+  background: var(--navy);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.service-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--crimson);
+  transition: height 0.4s ease;
+}
+
+.service-card:hover::before { height: 100%; }
+
+.service-card.featured {
+  background: var(--navy-light);
+  grid-column: span 2;
+}
+
+.service-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+
+.service-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.service-features li {
+  font-size: 14px;
+  color: rgba(248,249,250,0.65);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.service-features li::before {
+  content: '—';
+  color: var(--crimson);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.service-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.price-amount {
+  font-family: var(--font-head);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.03em;
+}
+
+.price-unit {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.btn-outline {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid rgba(248,249,250,0.2);
+  padding: 12px 24px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.btn-primary {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--crimson);
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.85; }
+
+/* Featured card layout */
+.featured-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.featured-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  border: 1px solid rgba(233,69,96,0.3);
+  padding: 4px 10px;
+}
+
+/* ── HOW WE WORK ── */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 48px;
+}
+
+.step {
+  background: var(--navy);
+  padding: 40px 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.step-num {
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 700;
+  color: rgba(233,69,96,0.15);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.step h4 {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── FAQ ── */
+.faq-list {
+  max-width: 720px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.faq-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 24px 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--white);
+}
+
+.faq-q span:first-child {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.faq-icon {
+  font-size: 20px;
+  color: var(--crimson);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-a-inner {
+  padding-bottom: 24px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  padding: 96px 48px;
+  background: var(--navy-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cta-strip h2 {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  max-width: 480px;
+}
+
+.cta-strip h2 em {
+  font-style: normal;
+  color: var(--crimson);
+}
+
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 64px 48px 40px;
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 260px;
+  margin-top: 12px;
+}
+
+.footer-col h5 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col a {
+  font-size: 14px;
+  color: rgba(248,249,250,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--white); }
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-bottom p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(248,249,250,0.25);
+}
+
+/* ── SCROLL ANIMATIONS ── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">LVX<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="/suite/">Suite</a></li>
+    <li><a href="/services/" class="active">Services</a></li>
+    <li><a href="/products/">Products</a></li>
+  </ul>
+  <a href="mailto:hello@lusovex.me" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ghost">Services</div>
+  <div class="hero-content">
+    <div class="breadcrumb">
+      <a href="/">Lusovex</a>
+      <span>/</span>
+      <span>SERVICES</span>
+    </div>
+    <div class="section-mark">
+      <span>What we build</span>
+    </div>
+    <h1>We do the work.<br><em>You close</em> more deals.</h1>
+    <p class="hero-sub">Automation, web, social, and SEO content services for businesses that want to grow without hiring an in-house team. Based in Coimbra, serving Portugal and Europe.</p>
+  </div>
+</section>
+
+<!-- SERVICES GRID -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-label">Service catalogue</div>
+    <h2 class="section-title">Four units.<br>One partner.</h2>
+    <p class="section-desc">Every unit runs lean, ships fast, and reports weekly. No bloated agency overhead.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- FEATURED: Automation -->
+    <div class="service-card featured">
+      <div class="featured-inner">
+        <div>
+          <div class="service-number">01 / AUTOMATION &amp; AI</div>
+          <h3>Your business on autopilot.</h3>
+          <p>We connect your tools, automate your repetitive tasks, and build AI chatbots that handle customer inquiries 24/7. When your systems run themselves, you focus on decisions only you can make.</p>
+          <div class="featured-tags">
+            <span class="tag">AI Chatbots</span>
+            <span class="tag">Workflow Automation</span>
+            <span class="tag">API Integrations</span>
+            <span class="tag">CRM Sync</span>
+          </div>
+          <a href="mailto:hello@lusovex.me?subject=Automation Enquiry" class="btn-primary">Start a project →</a>
+        </div>
+        <div>
+          <ul class="service-features">
+            <li>AI chatbot trained on your business data, live on your website in 48h</li>
+            <li>Connect your booking system, CRM, and WhatsApp so nothing falls through the cracks</li>
+            <li>Automate client onboarding, invoice reminders, and follow-up emails</li>
+            <li>Weekly report: what was automated, time saved, tasks handled</li>
+          </ul>
+          <div class="service-price">
+            <span class="price-amount">€200</span>
+            <span class="price-unit">— €500 / month</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web & SEO -->
+    <div class="service-card">
+      <div class="service-number">02 / WEB &amp; SEO</div>
+      <h3>Sites that rank and convert.</h3>
+      <p>Fast, modern websites with technical SEO baked in from day one — schema markup, Core Web Vitals, structured internal linking.</p>
+      <ul class="service-features">
+        <li>100 Lighthouse performance score by default</li>
+        <li>Full on-page SEO: title, meta, canonical, JSON-LD schema</li>
+        <li>Topical authority content architecture</li>
+        <li>Google Search Console + Analytics setup</li>
+      </ul>
+      <div class="service-price">
+        <span class="price-amount">€500</span>
+        <span class="price-unit">— €2,000 / project</span>
+      </div>
+      <a href="mailto:hello@lusovex.me?subject=Web Project Enquiry" class="btn-outline">Request quote →</a>
+    </div>
+
+    <!-- Social Media -->
+    <div class="service-card">
+      <div class="service-number">03 / SOCIAL MEDIA</div>
+      <h3>Consistent. On-brand. Every week.</h3>
+      <p>We manage your Instagram and LinkedIn so you never have to think about it. Content creation, scheduling, comment management, and monthly performance reporting.</p>
+      <ul class="service-features">
+        <li>3–5 posts per week, scripted and designed in your brand voice</li>
+        <li>Story sequences and Reels scripts included</li>
+        <li>Comment moderation and DM templates</li>
+        <li>Monthly analytics report with growth metrics</li>
+      </ul>
+      <div class="service-price">
+        <span class="price-amount">€150</span>
+        <span class="price-unit">— €400 / month</span>
+      </div>
+      <a href="mailto:hello@lusovex.me?subject=Social Media Enquiry" class="btn-outline">Request quote →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="section" style="background: var(--navy-mid);">
+  <div class="section-header reveal">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How a project starts.</h2>
+    <p class="section-desc">No discovery calls that go nowhere. We move fast.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Brief</h4>
+      <p>Email us what you need. We respond within 24 hours with clarifying questions and a rough scope.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Proposal</h4>
+      <p>You get a one-page proposal: scope, price, timeline. No fluff. You either say yes or tell us what to change.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Build</h4>
+      <p>We build in sprints. You see progress weekly — not at the end of the contract.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Ship</h4>
+      <p>Delivery, handover, documentation. For retainers, we keep building. For projects, we offer maintenance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-label">Common questions</div>
+    <h2 class="section-title">FAQ</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">
+        <span>What automation services does Lusovex offer?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" role="region">
+        <p class="faq-a-inner">Lusovex builds AI chatbots, workflow automations, and API integrations for local businesses. We connect tools like CRMs, booking systems, and communication platforms so they work together automatically. Retainers start at €200 per month depending on complexity.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">
+        <span>How much does a website cost with Lusovex?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" role="region">
+        <p class="faq-a-inner">Website projects start at €500 for simple landing pages and go up to €2,000 for multi-page sites with full technical SEO. All sites are built for performance and Core Web Vitals compliance. Optional maintenance retainers are available after launch.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">
+        <span>Does Lusovex offer social media management in Portugal?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" role="region">
+        <p class="faq-a-inner">Yes. Lusovex manages social media for local businesses across Portugal, primarily Instagram and LinkedIn. Services include content creation, scheduling, and community management. Monthly retainers range from €150 to €400 depending on the number of platforms and post frequency.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">
+        <span>What is SEO content and how does Lusovex produce it?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" role="region">
+        <p class="faq-a-inner">SEO content is article content designed to rank in Google search results for specific keywords. Lusovex produces topical authority clusters — groups of interlinked articles that dominate a niche. We use keyword research, atomic answer frameworks, and schema markup to maximize AI search visibility.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">
+        <span>Do you work with businesses outside Portugal?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" role="region">
+        <p class="faq-a-inner">Yes. While we are based in Coimbra, Portugal, we work with clients throughout Europe. All services are delivered remotely. Communication is in Portuguese or English.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Ready to start?<br><em>Email us today.</em></h2>
+  <div class="cta-actions">
+    <a href="mailto:hello@lusovex.me" class="btn-primary">hello@lusovex.me →</a>
+    <a href="/" class="btn-outline">← lusovex.me</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" style="font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: -0.03em;">LVX<span style="color: var(--crimson);">.</span></a>
+      <p>Ventures that compound. Building software, services, and content from Coimbra, Portugal.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="/suite/">Lusovex Suite</a></li>
+        <li><a href="/products/">Digital Products</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="/services/">Automation</a></li>
+        <li><a href="/services/">Web & SEO</a></li>
+        <li><a href="/services/">Social Media</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="/">About</a></li>
+        <li><a href="mailto:hello@lusovex.me">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Lusovex. Coimbra, Portugal.</p>
+    <p>hello@lusovex.me</p>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+      observer.unobserve(el.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .step, .faq-item, .reveal').forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.faq-item.open').forEach(open => {
+      open.classList.remove('open');
+      open.querySelector('.faq-a').style.maxHeight = '0';
+      open.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
